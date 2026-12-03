@@ -189,6 +189,19 @@ markup:
 services:
   googleAnalytics:
     ID: G-5L9P03RR0R
+  rss:
+    limit: 30
+
+outputs:
+  home:
+    - HTML
+    - RSS
+  section:
+    - HTML
+  taxonomy:
+    - HTML
+  term:
+    - HTML
 
 minify:
   tdewolff:

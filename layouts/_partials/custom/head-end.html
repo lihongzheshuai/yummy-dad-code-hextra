@@ -20,6 +20,12 @@ crossorigin="anonymous"></script>
   ins.adsbygoogle[data-ad-status="unfilled"] {
     display: none !important;
   }
+  /* Keep desktop sticky right-rail ad above the fold even on long multi-heading docs */
+  nav.hextra-toc > div > ul {
+    max-height: 38vh;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
 </style>
 <script>
 document.addEventListener("DOMContentLoaded", function () {

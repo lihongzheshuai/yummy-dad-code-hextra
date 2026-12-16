@@ -17,6 +17,7 @@ slug: cs-basics-12-cpp-input-math
 type: docs
 weight: 5
 math: true
+canonical: "https://www.coderli.com/cs-basics-12-cpp-input-math/"
 ---
 
 在上一篇文章中，我们介绍了变量的概念，理解了程序是如何在内存中开辟“收纳空间”存放不同类型数据的。然而，如果一个程序只能在代码里写死固定的数字（比如永远只算 `12 + 5`），那它只具备计算器的单一计算功能，算不上灵活的软件或算法。

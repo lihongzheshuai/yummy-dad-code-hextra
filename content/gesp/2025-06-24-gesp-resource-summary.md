@@ -14,6 +14,7 @@ slug: gesp-resource-summary
 type: docs
 weight: -1
 math: true
+canonical: "https://www.coderli.com/gesp-resource-summary/"
 ---
 
 

@@ -26,6 +26,7 @@ slug: gesp-8-luogu-p17461-cactus-spanning-tree
 type: docs
 weight: 1
 math: true
+canonical: "https://www.coderli.com/gesp-8-luogu-p17461-cactus-spanning-tree/"
 ---
 
 CCF GESP 2026年9月认证（第十五次认证）C++ 八级试题，洛谷 P17461。本题严格遵循 CCF GESP 官方大纲规范，重点考察**仙人掌图性质与乘法原理生成树计数**。题目逻辑严密，模型典型，是深入理解与掌握信奥核心考点的经典范例。

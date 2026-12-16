@@ -20,6 +20,7 @@ slug: cs-basics-23-cpp-stack-queue
 type: docs
 weight: 16
 math: true
+canonical: "https://www.coderli.com/cs-basics-23-cpp-stack-queue/"
 ---
 
 上一篇文章我们介绍了 `vector` 动态数组。`vector` 支持末尾追加、下标随机访问、中间插入删除等操作，功能非常灵活。

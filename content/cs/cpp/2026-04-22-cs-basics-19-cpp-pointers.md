@@ -17,6 +17,7 @@ slug: cs-basics-19-cpp-pointers
 type: docs
 weight: 12
 math: true
+canonical: "https://www.coderli.com/cs-basics-19-cpp-pointers/"
 ---
 
 在上一篇文章中，我们介绍了函数可以作为独立的黑盒处理数据，但这带来了一个棘手的物理限制：当我们把变量传递给函数时，系统默认执行的是“按值传递（Pass by Value）”。这意味着，如果传递的是一个体积巨大的数组，系统要在极短时间内完成全量的物理数据拷贝，不仅效率极低，更极其容易突破栈内存的容量上限，导致程序崩溃（栈溢出）。

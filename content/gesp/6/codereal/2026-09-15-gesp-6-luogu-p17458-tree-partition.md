@@ -25,6 +25,7 @@ slug: gesp-6-luogu-p17458-tree-partition
 type: docs
 weight: 10
 math: true
+canonical: "https://www.coderli.com/gesp-6-luogu-p17458-tree-partition/"
 ---
 
 

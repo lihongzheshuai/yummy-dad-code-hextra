@@ -17,6 +17,7 @@ slug: csp-j-2023-first-round-2
 type: docs
 weight: 25
 math: true
+canonical: "https://www.coderli.com/csp-j-2023-first-round-2/"
 ---
 
 2023 年 CCF 非专业级软件能力认证（CSP-J/S 2023）第一轮认证于 2023 年 9 月 16 日举行。继上一篇单项选择题解析后，本文为您带来 **第二部分：阅读程序题（共 3 大题，计 40 分）** 的逐题源码分析、算法推演与深度全解析。

@@ -15,6 +15,7 @@ slug: gesp-arsenal-6-unique
 type: docs
 weight: 14
 math: true
+canonical: "https://www.coderli.com/gesp-arsenal-6-unique/"
 ---
 
 > 在信息学竞赛（如GESP、CSP-J/S）中，对数据去重是一项基石操作。在 C++ 的 STL（标准模板库）中，`<algorithm>` 头文件提供了一把处理数据的“去重”利器——`std::unique` 函数。熟知其“双指针覆盖”设计思想并结合 `sort` 与 `erase` 灵活运用，可以极大地精简代码、降低时间常数。

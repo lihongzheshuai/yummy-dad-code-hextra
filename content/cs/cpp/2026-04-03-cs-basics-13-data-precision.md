@@ -17,6 +17,7 @@ slug: cs-basics-13-data-precision
 type: docs
 weight: 6
 math: true
+canonical: "https://www.coderli.com/cs-basics-13-data-precision/"
 ---
 
 在第 11 篇文章中，我们提到 `int`、`double` 等数据类型本质上是向系统申请固定大小的内存空间。在第 12 篇文章中，我们看到整数除法（如 `5 / 2`）会舍弃小数部分，仅保留整数 `2`。

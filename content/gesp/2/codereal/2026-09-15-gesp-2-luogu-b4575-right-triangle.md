@@ -23,6 +23,7 @@ slug: gesp-2-luogu-b4575-right-triangle
 type: docs
 weight: 29
 math: true
+canonical: "https://www.coderli.com/gesp-2-luogu-b4575-right-triangle/"
 ---
 
 

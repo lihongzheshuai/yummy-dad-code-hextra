@@ -23,6 +23,7 @@ slug: gesp-5-luogu-p1002-soldier
 type: docs
 weight: 10
 math: true
+canonical: "https://www.coderli.com/gesp-5-luogu-p1002-soldier/"
 ---
 
 

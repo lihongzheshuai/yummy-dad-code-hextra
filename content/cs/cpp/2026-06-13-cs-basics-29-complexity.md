@@ -20,6 +20,7 @@ slug: cs-basics-29-complexity
 type: docs
 weight: 22
 math: true
+canonical: "https://www.coderli.com/cs-basics-29-complexity/"
 ---
 
 在前面的文章中，我们学习了文件重定向操作 `freopen`。有了它，我们的代码就可以规范地在评测机上进行输入和输出。

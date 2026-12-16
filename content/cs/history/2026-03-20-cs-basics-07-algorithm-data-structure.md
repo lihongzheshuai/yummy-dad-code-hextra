@@ -18,6 +18,7 @@ slug: cs-basics-07-algorithm-data-structure
 type: docs
 weight: 7
 math: true
+canonical: "https://www.coderli.com/cs-basics-07-algorithm-data-structure/"
 ---
 
 第七篇信奥基础知识科普：在前六篇文章中，我们见证了单台计算机从诞生到拥有操作系统大管家和高级编程语言的进化史，也看到了互联网如何将世界连为一体。但如果有了世界上最好的厨房、最棒的食材、最快的物流，却不知道菜谱，依然做不出一顿好菜。今天，我们就来聊聊计算机世界的核心灵魂——算法与数据结构。

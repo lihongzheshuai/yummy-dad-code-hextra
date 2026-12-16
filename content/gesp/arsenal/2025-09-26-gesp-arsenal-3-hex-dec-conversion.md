@@ -15,6 +15,7 @@ slug: gesp-arsenal-3-hex-dec-conversion
 type: docs
 weight: 11
 math: true
+canonical: "https://www.coderli.com/gesp-arsenal-3-hex-dec-conversion/"
 ---
 
 > [!Note]

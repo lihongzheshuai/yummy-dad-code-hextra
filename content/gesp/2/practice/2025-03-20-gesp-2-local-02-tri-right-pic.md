@@ -14,6 +14,7 @@ slug: gesp-2-local-02-tri-right-pic
 type: docs
 weight: 67
 math: true
+canonical: "https://www.coderli.com/gesp-2-local-02-tri-right-pic/"
 ---
 GESP二级练习，一套图形输出，多层循环分支练习，考试常见，难度★✮☆☆☆。
 

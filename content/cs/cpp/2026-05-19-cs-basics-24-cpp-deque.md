@@ -19,6 +19,7 @@ slug: cs-basics-24-cpp-deque
 type: docs
 weight: 17
 math: true
+canonical: "https://www.coderli.com/cs-basics-24-cpp-deque/"
 ---
 
 上一篇文章介绍了 `stack` 和 `queue`，它们本质上是容器适配器，底层默认使用的容器就是 `deque`。我们提到 `deque` 能同时做到头尾操作 $O(1)$ 和下标随机访问 $O(1)$，比 `vector` 灵活得多。

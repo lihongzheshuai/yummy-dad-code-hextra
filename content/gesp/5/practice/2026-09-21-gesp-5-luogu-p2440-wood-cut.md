@@ -22,6 +22,7 @@ slug: gesp-5-luogu-p2440-wood-cut
 type: docs
 weight: 38
 math: true
+canonical: "https://www.coderli.com/gesp-5-luogu-p2440-wood-cut/"
 ---
 
 

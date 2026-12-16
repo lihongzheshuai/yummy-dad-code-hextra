@@ -17,6 +17,7 @@ slug: cs-basics-14-cpp-ifelse
 type: docs
 weight: 7
 math: true
+canonical: "https://www.coderli.com/cs-basics-14-cpp-ifelse/"
 ---
 
 在上一篇文章中，我们探讨了计算机底层二进制存储的规则，了解了“爆 int”数据溢出与浮点数精度丢失的原因，并简单了解了条件控制。不过，我们目前编写的程序还有一个明显的问题：代码只能从上到下按顺序执行，不会根据情况改变执行路线。

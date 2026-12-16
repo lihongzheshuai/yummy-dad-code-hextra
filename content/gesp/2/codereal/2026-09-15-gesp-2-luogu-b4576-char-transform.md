@@ -23,6 +23,7 @@ slug: gesp-2-luogu-b4576-char-transform
 type: docs
 weight: 30
 math: true
+canonical: "https://www.coderli.com/gesp-2-luogu-b4576-char-transform/"
 ---
 
 

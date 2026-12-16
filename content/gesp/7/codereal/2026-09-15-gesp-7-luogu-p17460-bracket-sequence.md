@@ -25,6 +25,7 @@ slug: gesp-7-luogu-p17460-bracket-sequence
 type: docs
 weight: 2
 math: true
+canonical: "https://www.coderli.com/gesp-7-luogu-p17460-bracket-sequence/"
 ---
 
 

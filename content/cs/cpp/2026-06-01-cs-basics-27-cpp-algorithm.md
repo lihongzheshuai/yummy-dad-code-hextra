@@ -21,6 +21,7 @@ slug: cs-basics-27-cpp-algorithm
 type: docs
 weight: 20
 math: true
+canonical: "https://www.coderli.com/cs-basics-27-cpp-algorithm/"
 ---
 
 在前面的文章中，我们介绍了 C++ STL 中的各种容器。在实际编写程序和参加竞赛时，仅存储数据是不够的，通常还需要对数据进行各种操作，例如：

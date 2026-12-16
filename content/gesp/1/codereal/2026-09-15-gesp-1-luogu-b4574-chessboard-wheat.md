@@ -23,6 +23,7 @@ slug: gesp-1-luogu-b4574-chessboard-wheat
 type: docs
 weight: 31
 math: true
+canonical: "https://www.coderli.com/gesp-1-luogu-b4574-chessboard-wheat/"
 ---
 
 

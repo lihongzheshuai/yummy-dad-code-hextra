@@ -17,6 +17,7 @@ slug: csp-j-2026-first-round-answers
 type: docs
 weight: 30
 math: true
+canonical: "https://www.coderli.com/csp-j-2026-first-round-answers/"
 ---
 
 

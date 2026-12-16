@@ -15,6 +15,7 @@ slug: gesp-secrets-1-level-1
 type: docs
 weight: 11
 math: true
+canonical: "https://www.coderli.com/gesp-secrets-1-level-1/"
 ---
 
 备战GESP（CCF编程能力等级认证）考试时，许多同学和家长常常感到焦虑：知识点繁多，不知从何下手；刷了很多题，却总感觉抓不住重点。这篇文章的目的，就是为了打消这种疑虑。

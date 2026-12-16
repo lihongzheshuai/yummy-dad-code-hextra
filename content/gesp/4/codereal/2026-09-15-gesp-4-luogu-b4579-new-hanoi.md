@@ -25,6 +25,7 @@ slug: gesp-4-luogu-b4579-new-hanoi
 type: docs
 weight: 27
 math: true
+canonical: "https://www.coderli.com/gesp-4-luogu-b4579-new-hanoi/"
 ---
 
 

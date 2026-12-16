@@ -14,6 +14,7 @@ slug: gesp-common-dad-struggle
 type: docs
 weight: 17
 math: true
+canonical: "https://www.coderli.com/gesp-common-dad-struggle/"
 ---
 
 

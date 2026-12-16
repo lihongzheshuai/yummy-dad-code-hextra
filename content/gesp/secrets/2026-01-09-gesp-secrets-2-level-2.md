@@ -15,6 +15,7 @@ slug: gesp-secrets-2-level-2
 type: docs
 weight: 12
 math: true
+canonical: "https://www.coderli.com/gesp-secrets-2-level-2/"
 ---
 
 ## 一、 核心考点分布统计与分析

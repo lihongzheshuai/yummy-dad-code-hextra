@@ -23,6 +23,7 @@ slug: gesp-6-luogu-p1434-skiing-memo
 type: docs
 weight: 12
 math: true
+canonical: "https://www.coderli.com/gesp-6-luogu-p1434-skiing-memo/"
 ---
 
 

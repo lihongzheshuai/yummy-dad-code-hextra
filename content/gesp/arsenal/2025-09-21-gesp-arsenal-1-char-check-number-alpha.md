@@ -15,6 +15,7 @@ slug: gesp-arsenal-1-char-check-number-alpha
 type: docs
 weight: 2
 math: true
+canonical: "https://www.coderli.com/gesp-arsenal-1-char-check-number-alpha/"
 ---
 **开篇语：**
 

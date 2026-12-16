@@ -17,6 +17,7 @@ slug: cs-basics-17-cpp-2d-array-string
 type: docs
 weight: 10
 math: true
+canonical: "https://www.coderli.com/cs-basics-17-cpp-2d-array-string/"
 ---
 
 在上一篇文章中，我们见识了“一维数组”。通过在物理内存中开辟一块连续的直线空间，结合底层的“首地址+偏移量”设计，一维数组将成批的散乱数据变得井井有条，成为了配合循环结构批量处理数据的绝佳工具。

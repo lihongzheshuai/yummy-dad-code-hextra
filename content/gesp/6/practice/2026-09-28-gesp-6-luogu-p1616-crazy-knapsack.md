@@ -23,6 +23,7 @@ slug: gesp-6-luogu-p1616-crazy-knapsack
 type: docs
 weight: 15
 math: true
+canonical: "https://www.coderli.com/gesp-6-luogu-p1616-crazy-knapsack/"
 ---
 
 

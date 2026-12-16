@@ -15,6 +15,7 @@ categories:
 slug: cs-basics-01-computer-origin
 type: docs
 weight: 1
+canonical: "https://www.coderli.com/cs-basics-01-computer-origin/"
 ---
 
 **写在前面的话**：这是一系列专为对信奥（信息学奥赛）感兴趣的中小学生及家长朋友们准备的业余科普文章。笔者并非计算机历史学专家，受自身学识所限，文中若存在不严谨或考证疏漏之处，还望各位读者海涵并指正。

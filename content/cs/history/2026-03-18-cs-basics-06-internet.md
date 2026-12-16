@@ -18,6 +18,7 @@ slug: cs-basics-06-internet
 type: docs
 weight: 6
 math: true
+canonical: "https://www.coderli.com/cs-basics-06-internet/"
 ---
 
 第六篇信奥基础知识科普：在前五篇文章中，我们见证了单台计算机从诞生到拥有操作系统大管家和高级编程语言的进化史。但如果计算机永远只是孤立的计算盒子，它的威力将大打折扣。本篇，我们将跨越空间，看看人类是如何用一张无形的“网”，将全世界连为一体的。

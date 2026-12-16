@@ -17,6 +17,7 @@ slug: cs-basics-20-cpp-reference
 type: docs
 weight: 13
 math: true
+canonical: "https://www.coderli.com/cs-basics-20-cpp-reference/"
 ---
 
 上一篇文章中，我们深入理解了指针的设计原理——通过存储内存地址，实现函数间的高效数据共享。但我们也看到了指针的另一面：需要手动使用 `*` 和 `&` 进行解引用和取址操作，代码中符号密集，容易出错，可读性也会下降。

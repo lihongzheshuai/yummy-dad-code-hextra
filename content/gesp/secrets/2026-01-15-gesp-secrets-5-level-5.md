@@ -15,6 +15,7 @@ slug: gesp-secrets-5-level-5
 type: docs
 weight: 15
 math: true
+canonical: "https://www.coderli.com/gesp-secrets-5-level-5/"
 ---
 
 ## 引言：为什么五级是编程学习的第一个“分水岭”？

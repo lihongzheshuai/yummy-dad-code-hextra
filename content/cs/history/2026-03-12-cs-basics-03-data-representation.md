@@ -15,6 +15,7 @@ categories:
 slug: cs-basics-03-data-representation
 type: docs
 weight: 3
+canonical: "https://www.coderli.com/cs-basics-03-data-representation/"
 ---
 
 第三篇信奥基础知识科普：了解计算机底层是如何用简单的 0 和 1 来表示文字、图像和声音的，带你揭开数字化社会的底层秘密。

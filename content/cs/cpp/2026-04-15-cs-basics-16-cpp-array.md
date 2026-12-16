@@ -17,6 +17,7 @@ slug: cs-basics-16-cpp-array
 type: docs
 weight: 9
 math: true
+canonical: "https://www.coderli.com/cs-basics-16-cpp-array/"
 ---
 
 在上一篇文章中，我们了解了循环结构。它能够让计算机往复执行相同的指令，极大地节省了代码所占用的内存空间。

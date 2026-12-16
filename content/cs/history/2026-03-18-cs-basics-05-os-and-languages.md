@@ -18,6 +18,7 @@ slug: cs-basics-05-os-and-languages
 type: docs
 weight: 5
 math: true
+canonical: "https://www.coderli.com/cs-basics-05-os-and-languages/"
 ---
 
 第五篇信奥基础知识科普：在前一篇我们见证了恐怖硬件底座（超大规模集成电路）的竣工后，本篇将讲述软件工程师如何用语言“教导”它。从枯燥的打孔纸带到优雅的 C++，带你了解人类是如何跨越底层机器指令的巨大鸿沟，并创造出在底层统筹一切的“操作系统大管家”。

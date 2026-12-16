@@ -24,6 +24,7 @@ slug: gesp-4-luogu-b4580-ordered-grid
 type: docs
 weight: 28
 math: true
+canonical: "https://www.coderli.com/gesp-4-luogu-b4580-ordered-grid/"
 ---
 
 

@@ -15,6 +15,7 @@ slug: gesp-secrets-6-new-syllabus
 type: docs
 weight: 16
 math: true
+canonical: "https://www.coderli.com/gesp-secrets-6-new-syllabus/"
 ---
 
 近日，CCF发布了最新的《GESP考试大纲》（以下简称“新大纲”）。经过与旧版大纲对比，我们发现虽然考试的整体分级、题型和核心算法（如排序、动态规划、图论）保持了极高的稳定性，但在**C++语言的编程规范**和**考核边界**上做出了重要的修订。

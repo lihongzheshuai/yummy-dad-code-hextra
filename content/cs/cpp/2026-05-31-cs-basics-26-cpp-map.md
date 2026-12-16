@@ -20,6 +20,7 @@ slug: cs-basics-26-cpp-map
 type: docs
 weight: 19
 math: true
+canonical: "https://www.coderli.com/cs-basics-26-cpp-map/"
 ---
 
 上一篇文章我们介绍了 `set` 和 `multiset`，它们通过底层的红黑树实现自动去重、自动排序，以及在 $O(\log n)$ 时间内进行查找的机制。

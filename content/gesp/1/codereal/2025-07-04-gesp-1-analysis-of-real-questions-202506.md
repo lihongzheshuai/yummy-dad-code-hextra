@@ -16,6 +16,7 @@ type: docs
 weight: 21
 math: true
 mermaid: true
+canonical: "https://www.coderli.com/gesp-1-analysis-of-real-questions-202506/"
 ---
 以下是个人关于2025年6月GESP C++ 一级考试选择和判断题的答案解析，仅供参考。
 

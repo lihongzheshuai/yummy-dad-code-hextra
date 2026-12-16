@@ -15,6 +15,7 @@ slug: gesp-arsenal-5-lower-upper-bound
 type: docs
 weight: 13
 math: true
+canonical: "https://www.coderli.com/gesp-arsenal-5-lower-upper-bound/"
 ---
 
 > [!Tip]

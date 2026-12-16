@@ -16,6 +16,7 @@ categories:
 slug: cs-basics-04-hardware-evolution
 type: docs
 weight: 4
+canonical: "https://www.coderli.com/cs-basics-04-hardware-evolution/"
 ---
 
 第四篇信奥基础知识科普：在前三篇确立了计算机的“通用灵魂”与“0和1”的数据基础后，这一篇我们回到构成计算的物理躯壳，了解第一篇中那台 30 吨重的庞然大物，是如何经历“四代”疯狂缩小的微缩奇迹的。正是因为硬件的极致进化，才为后来庞大的软件生态铺平了道路。

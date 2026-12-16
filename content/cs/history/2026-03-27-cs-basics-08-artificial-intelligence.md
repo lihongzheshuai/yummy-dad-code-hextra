@@ -18,6 +18,7 @@ slug: cs-basics-08-artificial-intelligence
 type: docs
 weight: 9
 math: true
+canonical: "https://www.coderli.com/cs-basics-08-artificial-intelligence/"
 ---
 
 第八篇信奥基础知识科普：从打孔纸带到复杂的算法，我们一直在教计算机“按部就班”地执行任务。但人类的终极梦想不止于此——我们希望这台冰冷的机器不仅能听懂指令，还能像人类一样主动思考、自我学习。今天，我们就来聊聊当下最火热的科技魔法：人工智能（AI）。

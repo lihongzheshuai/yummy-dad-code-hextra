@@ -17,6 +17,7 @@ categories:
 slug: reflection-on-fast-food-programming
 type: docs
 weight: 19
+canonical: "https://www.coderli.com/reflection-on-fast-food-programming/"
 ---
 
 

@@ -18,6 +18,7 @@ slug: cs-basics-21-cpp-stl
 type: docs
 weight: 14
 math: true
+canonical: "https://www.coderli.com/cs-basics-21-cpp-stl/"
 ---
 
 在前面的二十篇文章中，我们从底层的"0和1"、变量的内存布局，一路讲到了函数、指针与引用。到目前为止，我们已经掌握了 C++ 中最基本的构件。

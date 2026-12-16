@@ -24,6 +24,7 @@ slug: gesp-6-luogu-p17457-array-partition
 type: docs
 weight: 9
 math: true
+canonical: "https://www.coderli.com/gesp-6-luogu-p17457-array-partition/"
 ---
 
 

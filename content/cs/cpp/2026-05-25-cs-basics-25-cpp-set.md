@@ -20,6 +20,7 @@ slug: cs-basics-25-cpp-set
 type: docs
 weight: 18
 math: true
+canonical: "https://www.coderli.com/cs-basics-25-cpp-set/"
 ---
 
 上一篇文章我们拆解了 `deque` 双端队列，并以此告别了“序列容器”的世界。在之前的文章中，无论是 `vector`、`stack`、`queue` 还是 `deque`，元素都是按照我们 **插入的顺序** 排列的。如果想要查找某个元素是否存在，在没有排序的情况下，我们只能从头到尾挨个找，时间复杂度是 $O(n)$。

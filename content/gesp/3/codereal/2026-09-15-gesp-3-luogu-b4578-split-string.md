@@ -24,6 +24,7 @@ slug: gesp-3-luogu-b4578-split-string
 type: docs
 weight: 29
 math: true
+canonical: "https://www.coderli.com/gesp-3-luogu-b4578-split-string/"
 ---
 
 

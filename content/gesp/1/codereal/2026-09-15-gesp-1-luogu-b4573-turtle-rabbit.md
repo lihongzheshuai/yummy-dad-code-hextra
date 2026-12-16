@@ -23,6 +23,7 @@ slug: gesp-1-luogu-b4573-turtle-rabbit
 type: docs
 weight: 30
 math: true
+canonical: "https://www.coderli.com/gesp-1-luogu-b4573-turtle-rabbit/"
 ---
 
 

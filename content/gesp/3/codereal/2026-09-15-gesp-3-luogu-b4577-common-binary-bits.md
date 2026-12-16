@@ -24,6 +24,7 @@ slug: gesp-3-luogu-b4577-common-binary-bits
 type: docs
 weight: 28
 math: true
+canonical: "https://www.coderli.com/gesp-3-luogu-b4577-common-binary-bits/"
 ---
 
 

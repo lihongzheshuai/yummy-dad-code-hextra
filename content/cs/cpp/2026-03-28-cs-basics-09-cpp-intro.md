@@ -17,6 +17,7 @@ slug: cs-basics-09-cpp-intro
 type: docs
 weight: 1
 math: true
+canonical: "https://www.coderli.com/cs-basics-09-cpp-intro/"
 ---
 
 在上一篇文章中，我们为第一部分【计算机历史】画上了句号。从本篇开始，我们将开启第二部分——**【C++ 的奇妙之旅】**。在此部分中，我们将开始学习 C++ 这门核心编程语言。今天，我们将由浅入深地介绍 C++ 的发展历史、设计理念，以及它为何能成为当今信奥赛场上的主要编程语言。

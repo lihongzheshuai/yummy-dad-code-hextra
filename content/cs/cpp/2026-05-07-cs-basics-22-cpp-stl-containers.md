@@ -19,6 +19,7 @@ slug: cs-basics-22-cpp-stl-containers
 type: docs
 weight: 15
 math: true
+canonical: "https://www.coderli.com/cs-basics-22-cpp-stl-containers/"
 ---
 
 上一篇文章介绍了 STL 的整体设计思想——容器、迭代器、算法三层架构。从本篇开始，我们将逐一深入 STL 中最常用的容器。

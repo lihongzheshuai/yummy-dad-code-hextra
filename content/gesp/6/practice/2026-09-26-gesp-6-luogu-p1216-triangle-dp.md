@@ -23,6 +23,7 @@ slug: gesp-6-luogu-p1216-triangle-dp
 type: docs
 weight: 13
 math: true
+canonical: "https://www.coderli.com/gesp-6-luogu-p1216-triangle-dp/"
 ---
 
 

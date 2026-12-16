@@ -15,6 +15,7 @@ slug: gesp-secrets-3-level-3
 type: docs
 weight: 13
 math: true
+canonical: "https://www.coderli.com/gesp-secrets-3-level-3/"
 ---
 
 许多同学在备考GESP（CCF编程能力等级认证）时，常常陷入“题海战术”的误区，认为刷的题越多，通过考试的几率就越大。然而，如果你仔细研究过往的真题，就会发现GESP考试并非毫无章法，其背后有着清晰且稳定的命题逻辑。

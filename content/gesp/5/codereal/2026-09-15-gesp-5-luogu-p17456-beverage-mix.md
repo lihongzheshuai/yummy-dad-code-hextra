@@ -24,6 +24,7 @@ slug: gesp-5-luogu-p17456-beverage-mix
 type: docs
 weight: 31
 math: true
+canonical: "https://www.coderli.com/gesp-5-luogu-p17456-beverage-mix/"
 ---
 
 

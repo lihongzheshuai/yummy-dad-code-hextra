@@ -25,6 +25,7 @@ slug: gesp-5-luogu-p17455-goldbach
 type: docs
 weight: 30
 math: true
+canonical: "https://www.coderli.com/gesp-5-luogu-p17455-goldbach/"
 ---
 
 

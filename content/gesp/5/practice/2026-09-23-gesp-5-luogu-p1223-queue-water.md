@@ -22,6 +22,7 @@ slug: gesp-5-luogu-p1223-queue-water
 type: docs
 weight: 40
 math: true
+canonical: "https://www.coderli.com/gesp-5-luogu-p1223-queue-water/"
 ---
 
 

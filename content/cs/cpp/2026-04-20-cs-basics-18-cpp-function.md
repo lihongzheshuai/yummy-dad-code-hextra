@@ -17,6 +17,7 @@ slug: cs-basics-18-cpp-function
 type: docs
 weight: 11
 math: true
+canonical: "https://www.coderli.com/cs-basics-18-cpp-function/"
 ---
 
 在此前的旅程中，我们顺着程序的生命流水线，从存储单个数据（变量）一路走到了成规模的信息容纳仓库（数组），并使用判断与循环给程序注入了逻辑能力。

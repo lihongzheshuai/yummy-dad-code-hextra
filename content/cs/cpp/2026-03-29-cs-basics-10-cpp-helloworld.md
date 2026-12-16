@@ -17,6 +17,7 @@ slug: cs-basics-10-cpp-helloworld
 type: docs
 weight: 2
 math: true
+canonical: "https://www.coderli.com/cs-basics-10-cpp-helloworld/"
 ---
 
 在上一篇文章中，我们了解了 C++ 的发展历史。很多同学可能已经准备好动手写代码了。但在编写著名的“Hello, World!”程序之前，我们需要先了解一个基本原理：**由英文字母写成的 C++ 代码，是如何被计算机识别并运行的？**

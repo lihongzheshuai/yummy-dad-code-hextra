@@ -25,6 +25,7 @@ slug: gesp-7-luogu-p17459-must-pass-node
 type: docs
 weight: 1
 math: true
+canonical: "https://www.coderli.com/gesp-7-luogu-p17459-must-pass-node/"
 ---
 
 

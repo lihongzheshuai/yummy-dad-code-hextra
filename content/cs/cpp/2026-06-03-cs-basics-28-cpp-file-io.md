@@ -20,6 +20,7 @@ slug: cs-basics-28-cpp-file-io
 type: docs
 weight: 21
 math: true
+canonical: "https://www.coderli.com/cs-basics-28-cpp-file-io/"
 ---
 
 在前面的文章中，我们介绍了 C++ Standard Template Library (STL) 中的通用算法库 `<algorithm>`。掌握了这些常用算法后，我们已经能够写出非常高效的数据处理代码。

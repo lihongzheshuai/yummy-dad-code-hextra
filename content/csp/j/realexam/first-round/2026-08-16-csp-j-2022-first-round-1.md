@@ -16,6 +16,7 @@ slug: csp-j-2022-first-round-1
 type: docs
 weight: 27
 math: true
+canonical: "https://www.coderli.com/csp-j-2022-first-round-1/"
 ---
 
 

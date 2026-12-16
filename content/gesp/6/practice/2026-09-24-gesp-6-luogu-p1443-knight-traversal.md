@@ -23,6 +23,7 @@ slug: gesp-6-luogu-p1443-knight-traversal
 type: docs
 weight: 11
 math: true
+canonical: "https://www.coderli.com/gesp-6-luogu-p1443-knight-traversal/"
 ---
 
 

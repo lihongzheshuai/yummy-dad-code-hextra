@@ -15,6 +15,7 @@ slug: gesp-arsenal-4-gcd-lcm
 type: docs
 weight: 12
 math: true
+canonical: "https://www.coderli.com/gesp-arsenal-4-gcd-lcm/"
 ---
 
 >[!Note]

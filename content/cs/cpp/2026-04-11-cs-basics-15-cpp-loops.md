@@ -17,6 +17,7 @@ slug: cs-basics-15-cpp-loops
 type: docs
 weight: 8
 math: true
+canonical: "https://www.coderli.com/cs-basics-15-cpp-loops/"
 ---
 
 在上一篇文章中，我们了解了 `if-else` 判断语句。依靠底层“程序计数器（PC）”的强制跳转功能，程序能够在遇到分岔路口时做出各种方向选择。然而，如果我们要让程序计算从 1 加到 1000 的和，或者让程序连续处理百万个用户的数据，光靠一次性的判断语句显然是不够的。

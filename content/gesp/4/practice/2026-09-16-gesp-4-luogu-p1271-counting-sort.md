@@ -22,6 +22,7 @@ slug: gesp-4-luogu-p1271-counting-sort
 type: docs
 weight: 16
 math: true
+canonical: "https://www.coderli.com/gesp-4-luogu-p1271-counting-sort/"
 ---
 
 

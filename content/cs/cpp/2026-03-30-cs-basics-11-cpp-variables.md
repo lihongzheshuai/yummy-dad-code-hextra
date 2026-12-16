@@ -17,6 +17,7 @@ slug: cs-basics-11-cpp-variables
 type: docs
 weight: 3
 math: true
+canonical: "https://www.coderli.com/cs-basics-11-cpp-variables/"
 ---
 
 在上一篇文章中，我们剖析了“Hello, World!”背后的编译原理与程序的骨架结构。现在我们已经知道如何让程序通过屏幕和世界打招呼了。但真正的软件和算法绝不只是为了打印几行固定的文字，其存在的根本目的是为了**处理数据**。

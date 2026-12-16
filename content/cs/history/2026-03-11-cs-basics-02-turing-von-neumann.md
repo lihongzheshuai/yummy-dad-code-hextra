@@ -15,6 +15,7 @@ categories:
 slug: cs-basics-02-turing-von-neumann
 type: docs
 weight: 2
+canonical: "https://www.coderli.com/cs-basics-02-turing-von-neumann/"
 ---
 
 第二篇信奥基础知识科普：了解“计算机科学之父”图灵与“现代计算机之父”冯·诺依曼的伟大构想，以及现代计算机体系结构的基础奠定。

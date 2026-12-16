@@ -24,17 +24,19 @@ crossorigin="anonymous"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   var CLIENT = "ca-pub-7615326632728696";
-  // 1. Insert mid-article native In-Article fluid ad before the 2nd H2 on long Wiki docs
+  // 1. Insert mid-article native In-Article fluid ad before the 2nd H2 (or middle H3 on solution pages)
   var content = document.querySelector("article main .content");
   if (content && (content.textContent || "").length >= 1000) {
     var h2s = content.querySelectorAll("h2");
-    if (h2s.length >= 2) {
+    var h3s = content.querySelectorAll("h3");
+    var anchor = h2s.length >= 2 ? h2s[1] : (h3s.length >= 3 ? h3s[Math.floor(h3s.length / 2)] : null);
+    if (anchor) {
       var mid = document.createElement("div");
       mid.className = "wiki-ad-slot";
       mid.style.margin = "22px 0";
       mid.innerHTML =
         '<ins class="adsbygoogle" style="display:block;text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="' + CLIENT + '" data-ad-slot="2477304429"></ins>';
-      h2s[1].parentNode.insertBefore(mid, h2s[1]);
+      anchor.parentNode.insertBefore(mid, anchor);
       try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
     }
   }

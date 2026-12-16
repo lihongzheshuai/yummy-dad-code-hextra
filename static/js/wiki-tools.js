@@ -680,12 +680,12 @@
       const low = String.fromCharCode(code + 32);
       const rot = String.fromCharCode(((code - 65 + ((k % 26) + 26)) % 26) + 65);
       ops.push({ expr: `'${ch}' - 'A' + 'a'`, res: `'${low}' (${code + 32})`, desc: "大写转小写（+32）" });
-      ops.push({ expr: `凯撒移位 (k=${k >= 0 ? "+" + k : k})`, res: `'${rot}' (${rot.charCodeAt(0)})`, desc: "('c'-'A'+k+26)%26+'A'" });
+      ops.push({ expr: `凯撒移位 (k=${k >= 0 ? "+" + k : k})`, res: `'${rot}' (${rot.charCodeAt(0)})`, desc: "(c - 'A' + k + 26) % 26 + 'A'" });
     } else if (code >= 97 && code <= 122) {
       const up = String.fromCharCode(code - 32);
       const rot = String.fromCharCode(((code - 97 + ((k % 26) + 26)) % 26) + 97);
       ops.push({ expr: `'${ch}' - 'a' + 'A'`, res: `'${up}' (${code - 32})`, desc: "小写转大写（-32）" });
-      ops.push({ expr: `凯撒移位 (k=${k >= 0 ? "+" + k : k})`, res: `'${rot}' (${rot.charCodeAt(0)})`, desc: "('c'-'a'+k+26)%26+'a'" });
+      ops.push({ expr: `凯撒移位 (k=${k >= 0 ? "+" + k : k})`, res: `'${rot}' (${rot.charCodeAt(0)})`, desc: "(c - 'a' + k + 26) % 26 + 'a'" });
     }
 
     $("as-inspector").innerHTML = `
@@ -878,8 +878,8 @@
           found: true,
           pathLen: path.length - 1,
           msg: isBfs
-            ? `🎉 BFS 抵达终点 E！保证找到最短路径：共 ${path.length - 1} 步（探索了 ${visited.size} 个格子）。`
-            : `🎯 DFS 找到一条通路：共 ${path.length - 1} 步（探索了 ${visited.size} 个格子，注意 DFS 首条路径往往不是最短路！）。`,
+            ? `🎉 BFS 抵达终点 E！保证最短路：共 ${path.length - 1} 步（探索 ${visited.size} 格）。`
+            : `🎯 DFS 找到通路：共 ${path.length - 1} 步（探索 ${visited.size} 格，首条路径未必最短）。`,
         });
         break;
       }

@@ -15,3 +15,42 @@ var _hmt = _hmt || [];
 <!-- Google Ads 全局自动 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7615326632728696"
 crossorigin="anonymous"></script>
+<style>
+  .wiki-ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]),
+  ins.adsbygoogle[data-ad-status="unfilled"] {
+    display: none !important;
+  }
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var CLIENT = "ca-pub-7615326632728696";
+  // 1. Insert mid-article native In-Article fluid ad before the 2nd H2 on long Wiki docs
+  var content = document.querySelector("article main .content");
+  if (content && (content.textContent || "").length >= 1000) {
+    var h2s = content.querySelectorAll("h2");
+    if (h2s.length >= 2) {
+      var mid = document.createElement("div");
+      mid.className = "wiki-ad-slot";
+      mid.style.margin = "22px 0";
+      mid.innerHTML =
+        '<ins class="adsbygoogle" style="display:block;text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="' + CLIENT + '" data-ad-slot="2477304429"></ins>';
+      h2s[1].parentNode.insertBefore(mid, h2s[1]);
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    }
+  }
+  // 2. Append sticky sidebar display ad below Hextra right-side TOC on wide desktop screens
+  if (window.innerWidth >= 1280) {
+    var tocNav = document.querySelector("nav.hextra-toc");
+    var tocBox = tocNav && (tocNav.querySelector(":scope > div") || tocNav);
+    if (tocBox && !tocBox.querySelector(".wiki-toc-ad")) {
+      var side = document.createElement("div");
+      side.className = "wiki-ad-slot wiki-toc-ad";
+      side.style.cssText = "margin-top:16px;padding-top:12px;border-top:1px solid rgba(148,163,184,0.22);";
+      side.innerHTML =
+        '<ins class="adsbygoogle" style="display:block;" data-ad-client="' + CLIENT + '" data-ad-slot="6734143049" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+      tocBox.appendChild(side);
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    }
+  }
+});
+</script>

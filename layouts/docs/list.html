@@ -8,15 +8,67 @@
 
         <div class="content">
           {{ if .Title }}<h1>{{ .Title }}</h1>{{ end }}
-                            <!-- by OneCoder -->
-          {{ partial "custom/custom-post-content-before.html" . }}
           {{ .Content }}
-                    <!-- by OneCoder -->
-          {{ partial "custom/custom-post-content-footer-no-code.html" . }}
+
+          {{- /* Auto-render child sections so every Wiki directory page is a useful hub (no thin placeholder pages) */ -}}
+          {{- $sections := where .Sections "Params.sidebar.exclude" "!=" true -}}
+          {{- if gt (len $sections) 0 -}}
+            <div class="wiki-dir-section">
+              <div class="wiki-dir-grid">
+                {{- range $sections.ByWeight -}}
+                  {{- $cnt := len .RegularPagesRecursive -}}
+                  {{- $desc := .Description | default (.Summary | plainify | truncate 56) -}}
+                  <a class="wiki-dir-card" href="{{ .RelPermalink }}">
+                    <div class="wiki-dir-card-head">
+                      <span class="wiki-dir-card-title">{{ partial "utils/title" . }}</span>
+                      {{- if gt $cnt 0 -}}
+                        <span class="wiki-dir-badge">{{ $cnt }} 篇</span>
+                      {{- end -}}
+                    </div>
+                    {{- if $desc -}}
+                      <div class="wiki-dir-card-desc">{{ $desc }}</div>
+                    {{- end -}}
+                  </a>
+                {{- end -}}
+              </div>
+            </div>
+          {{- end -}}
+
+          {{- /* Auto-render direct child articles in clean 2-column Hextra list */ -}}
+          {{- $pages := where .RegularPages "Params.sidebar.exclude" "!=" true -}}
+          {{- if gt (len $pages) 0 -}}
+            <div class="wiki-dir-list-wrap">
+              {{- if gt (len $sections) 0 -}}
+                <h2 class="wiki-dir-subhead">本栏目收录文档（{{ len $pages }} 篇）</h2>
+              {{- else -}}
+                <div class="wiki-dir-meta">共收录 <strong>{{ len $pages }}</strong> 篇文档</div>
+              {{- end -}}
+              <div class="wiki-dir-list">
+                {{- range $pages.ByWeight -}}
+                  <a class="wiki-dir-item" href="{{ .RelPermalink }}">
+                    <span class="wiki-dir-item-title">{{ partial "utils/title" . }}</span>
+                    <span class="wiki-dir-item-arrow" aria-hidden="true">→</span>
+                  </a>
+                {{- end -}}
+              </div>
+            </div>
+          {{- end -}}
+
+          {{- /* Clean Multiplex recommendation grid placed AFTER directory navigation */ -}}
+          {{- if or (gt (len $sections) 0) (gt (len $pages) 0) -}}
+            <div class="wiki-ad-slot" style="margin: 28px 0 12px;">
+              <ins class="adsbygoogle"
+                   style="display:block;"
+                   data-ad-format="autorelaxed"
+                   data-ad-client="ca-pub-7615326632728696"
+                   data-ad-slot="9994356075"></ins>
+              <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+            </div>
+          {{- end -}}
         </div>
+
         {{ partial "components/last-updated.html" . }}
         {{ partial "components/pager.html" . }}
-        {{ partial "components/comments.html" . }}
       </main>
     </article>
   </div>

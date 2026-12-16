@@ -13,7 +13,7 @@ categories:
 - 一级
 slug: gesp-config-g++
 type: docs
-weight: 1
+weight: -2
 prev: /
 next: gesp/1/
 ---

@@ -1,3 +1,37 @@
+{{- /* 1. Subtle OI-Game cross-link bar (auto-matches GESP level 1-8 when applicable) */ -}}
+{{- $oiUrl := "https://oi.coderli.com/" -}}
+{{- $oiText := "配套 OI-Game 在线闯关系统：GESP 1~8级 240关刷题、全真模考与六维雷达" -}}
+{{- $m := findRE "^/gesp/([1-8])/" .RelPermalink 1 -}}
+{{- if gt (len $m) 0 -}}
+  {{- $lv := replaceRE "^/gesp/([1-8])/$" "$1" (index $m 0) -}}
+  {{- $oiUrl = printf "https://oi.coderli.com/gesp/level-%s" $lv -}}
+  {{- $oiText = printf "学完本篇？去 OI-Game 做 GESP %s级配套互动闯关与历年真题 →" $lv -}}
+{{- end -}}
+<div class="wiki-oi-bar">
+  <a href="{{ $oiUrl }}" target="_blank" rel="noopener noreferrer">
+    <span class="wiki-oi-pill">OI-Game</span>
+    <span class="wiki-oi-text">{{ $oiText }}</span>
+  </a>
+</div>
+
+{{- /* 2. Sibling related docs in the same section (lifts PV/UV naturally without clutter) */ -}}
+{{- $cur := .RelPermalink -}}
+{{- $siblings := where .CurrentSection.RegularPages.ByWeight "RelPermalink" "ne" $cur -}}
+{{- if gt (len $siblings) 0 -}}
+  {{- $related := first 6 $siblings -}}
+  <div class="wiki-related-box">
+    <div class="wiki-related-title">本栏目延伸阅读</div>
+    <div class="wiki-related-grid">
+      {{- range $related -}}
+        <a class="wiki-related-link" href="{{ .RelPermalink }}">
+          <span>{{ partial "utils/title" . }}</span>
+          <span class="wiki-dir-item-arrow" aria-hidden="true">→</span>
+        </a>
+      {{- end -}}
+    </div>
+  </div>
+{{- end -}}
+
 <!-- Google AdSense Multiplex (end-of-article related recommendation grid) -->
 <div class="wiki-ad-slot" style="margin: 24px 0 18px;">
   <ins class="adsbygoogle"
@@ -27,9 +61,7 @@
   </p>
 </blockquote>
 
-<blockquote></blockquote>
-
-<div style="text-align: center;">
+<div style="text-align: center; margin-top: 16px;">
   <div style="font-weight: 600; color: steelblue;">
     GESP/CSP 认证学习微信公众号
   </div>

@@ -1,13 +1,44 @@
 <!-- 百度站点验证-->
 <meta name="baidu-site-verification" content="codeva-2bqme5wHA3" />
 
+<!-- SEO JSON-LD Structured Data (BreadcrumbList + TechArticle) -->
+{{- $crumbs := slice -}}
+{{- $pos := 1 -}}
+{{- range .Ancestors.Reverse -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" (cond .IsHome "首页" (partial "utils/title" .)) "item" .Permalink) -}}
+  {{- $pos = add $pos 1 -}}
+{{- end -}}
+{{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $pos "name" (cond .IsHome "首页" (partial "utils/title" .)) "item" .Permalink) -}}
+{{- $breadcrumbLd := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs -}}
+<script type="application/ld+json">{{ $breadcrumbLd | jsonify | safeJS }}</script>
+{{- if .IsPage -}}
+  {{- $desc := .Description | default (.Site.Params.description | default "") -}}
+  {{- $articleLd := dict
+    "@context" "https://schema.org"
+    "@type" "TechArticle"
+    "headline" .Title
+    "description" $desc
+    "url" .Permalink
+    "inLanguage" "zh-CN"
+    "author" (dict "@type" "Person" "name" "OneCoder" "url" "https://www.coderli.com/")
+    "publisher" (dict "@type" "Organization" "name" "OneCoder 日积月累" "url" "https://wiki.coderli.com/")
+  -}}
+  {{- if not .Date.IsZero -}}
+    {{- $articleLd = merge $articleLd (dict "datePublished" (.Date.Format "2006-01-02T15:04:05+08:00")) -}}
+  {{- end -}}
+  {{- if not .Lastmod.IsZero -}}
+    {{- $articleLd = merge $articleLd (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05+08:00")) -}}
+  {{- end -}}
+  <script type="application/ld+json">{{ $articleLd | jsonify | safeJS }}</script>
+{{- end -}}
+
 <!-- 百度统计JS -->
 <script>
 var _hmt = _hmt || [];
 (function() {
   var hm = document.createElement("script");
   hm.src = "https://hm.baidu.com/hm.js?3a1d9ed830128eeedc5b85d8f49290b8";
-  var s = document.getElementsByTagName("script")[0]; 
+  var s = document.getElementsByTagName("script")[0];
   s.parentNode.insertBefore(hm, s);
 })();
 </script>
@@ -15,6 +46,7 @@ var _hmt = _hmt || [];
 <!-- Google Ads 全局自动 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7615326632728696"
 crossorigin="anonymous"></script>
+
 <style>
   .wiki-ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]),
   ins.adsbygoogle[data-ad-status="unfilled"] {
@@ -26,14 +58,159 @@ crossorigin="anonymous"></script>
     overflow-y: auto;
     padding-right: 4px;
   }
+  /* Fix Hextra TOC "标签" label wrapping vertically when tags wrap */
+  nav.hextra-toc .hx\:items-start > div:first-child {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  /* Subtle 2px reading progress bar below navbar */
+  #wiki-read-progress {
+    position: fixed;
+    top: var(--navbar-height, 64px);
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: linear-gradient(90deg, #2563eb, #0ea5e9);
+    z-index: 30;
+    pointer-events: none;
+    transition: width 80ms linear;
+  }
+  /* Hextra-native directory hub cards & compact list */
+  .wiki-dir-section { margin: 20px 0 24px; }
+  .wiki-dir-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
+  }
+  .wiki-dir-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: transparent;
+    text-decoration: none !important;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+  .wiki-dir-card:hover {
+    border-color: rgba(37, 99, 235, 0.55);
+    background: rgba(37, 99, 235, 0.04);
+  }
+  .wiki-dir-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .wiki-dir-card-title {
+    font-weight: 600;
+    font-size: 15px;
+    color: inherit;
+  }
+  .wiki-dir-badge {
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.16);
+    color: #64748b;
+    white-space: nowrap;
+  }
+  .dark .wiki-dir-badge { color: #94a3b8; }
+  .wiki-dir-card-desc {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #64748b;
+  }
+  .dark .wiki-dir-card-desc { color: #94a3b8; }
+  .wiki-dir-list-wrap { margin: 20px 0 12px; }
+  .wiki-dir-subhead { margin-top: 20px !important; margin-bottom: 12px !important; font-size: 1.1rem !important; }
+  .wiki-dir-meta { font-size: 13px; color: #64748b; margin-bottom: 12px; }
+  .wiki-dir-list, .wiki-related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 8px 12px;
+  }
+  .wiki-dir-item, .wiki-related-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    font-size: 14px;
+    line-height: 1.4;
+    text-decoration: none !important;
+    color: inherit !important;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+  .wiki-dir-item:hover, .wiki-related-link:hover {
+    border-color: rgba(37, 99, 235, 0.5);
+    background: rgba(37, 99, 235, 0.04);
+  }
+  .wiki-dir-item-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .wiki-dir-item-arrow {
+    color: #94a3b8;
+    flex-shrink: 0;
+    font-size: 12px;
+  }
+  /* Subtle OI-Game cross-link bar & sibling related box */
+  .wiki-oi-bar { margin: 26px 0 16px; }
+  .wiki-oi-bar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(37, 99, 235, 0.28);
+    background: rgba(37, 99, 235, 0.04);
+    text-decoration: none !important;
+    color: inherit !important;
+    font-size: 14px;
+    transition: border-color 140ms ease, background-color 140ms ease;
+  }
+  .wiki-oi-bar a:hover {
+    border-color: rgba(37, 99, 235, 0.6);
+    background: rgba(37, 99, 235, 0.08);
+  }
+  .wiki-oi-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #2563eb;
+    color: #ffffff;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .wiki-oi-text { font-weight: 500; line-height: 1.45; }
+  .wiki-related-box {
+    margin: 18px 0 8px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(148, 163, 184, 0.22);
+  }
+  .wiki-related-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 10px;
+  }
+  .dark .wiki-related-title { color: #94a3b8; }
 </style>
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   var CLIENT = "ca-pub-7615326632728696";
-  // 1. Insert mid-article native In-Article fluid ad before the 2nd H2 (or middle H3 on solution pages)
   var content = document.querySelector("article main .content");
-  if (content && (content.textContent || "").length >= 1000) {
-    var h2s = content.querySelectorAll("h2");
+
+  // 1. Insert mid-article native In-Article fluid ad before the 2nd H2 (or middle H3 on long doc pages)
+  if (content && !content.querySelector(".wiki-dir-grid") && (content.textContent || "").length >= 1200) {
+    var h2s = content.querySelectorAll("h2:not(.wiki-dir-subhead)");
     var h3s = content.querySelectorAll("h3");
     var anchor = h2s.length >= 2 ? h2s[1] : (h3s.length >= 3 ? h3s[Math.floor(h3s.length / 2)] : null);
     if (anchor) {
@@ -46,6 +223,7 @@ document.addEventListener("DOMContentLoaded", function () {
       try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
     }
   }
+
   // 2. Append sticky sidebar display ad below Hextra right-side TOC on wide desktop screens
   if (window.innerWidth >= 1280) {
     var tocNav = document.querySelector("nav.hextra-toc");
@@ -59,6 +237,67 @@ document.addEventListener("DOMContentLoaded", function () {
       tocBox.appendChild(side);
       try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
     }
+  }
+
+  // 3. Restore math expressions stripped by Hugo inside right-hand TOC anchor labels
+  function formatTex(tex) {
+    return (tex || "")
+      .replace(/\\times/g, "×")
+      .replace(/\\le\b/g, "≤")
+      .replace(/\\ge\b/g, "≥")
+      .replace(/\\log/g, "log")
+      .replace(/\^2\b|\^\{2\}/g, "²")
+      .replace(/\^3\b|\^\{3\}/g, "³")
+      .replace(/[{}]/g, "")
+      .trim();
+  }
+  function syncTocMath() {
+    var links = document.querySelectorAll('nav.hextra-toc a[href^="#"]');
+    if (!links.length) return;
+    links.forEach(function (a) {
+      var rawId = a.getAttribute("href").slice(1);
+      if (!rawId) return;
+      var target = null;
+      try { target = document.getElementById(decodeURIComponent(rawId)); } catch (e) { target = document.getElementById(rawId); }
+      if (!target) return;
+      var heading = target.closest("h1, h2, h3, h4, h5, h6") || target;
+      if (!heading.querySelector(".katex, mjx-container")) return;
+      var clone = heading.cloneNode(true);
+      clone.querySelectorAll(".subheading-anchor").forEach(function (n) { n.remove(); });
+      clone.querySelectorAll(".katex").forEach(function (k) {
+        var ann = k.querySelector('annotation[encoding="application/x-tex"]');
+        var txt = ann ? formatTex(ann.textContent) : (k.querySelector(".katex-html")?.textContent || "");
+        k.replaceWith(document.createTextNode(txt));
+      });
+      clone.querySelectorAll("mjx-assistive-mml").forEach(function (n) { n.remove(); });
+      var clean = (clone.textContent || "").replace(/\s+/g, " ").trim();
+      if (clean && clean.length > (a.textContent || "").trim().length) {
+        a.textContent = clean;
+      }
+    });
+  }
+  syncTocMath();
+  setTimeout(syncTocMath, 450);
+
+  // 4. Subtle 2px reading progress bar for long document pages
+  if (content && !content.querySelector(".wiki-dir-grid") && (content.textContent || "").length >= 1200) {
+    var bar = document.createElement("div");
+    bar.id = "wiki-read-progress";
+    document.body.appendChild(bar);
+    var ticking = false;
+    function updateBar() {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+      bar.style.width = pct.toFixed(1) + "%";
+      ticking = false;
+    }
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateBar);
+      }
+    }, { passive: true });
+    updateBar();
   }
 });
 </script>

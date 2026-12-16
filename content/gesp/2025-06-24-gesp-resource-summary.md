@@ -12,7 +12,7 @@ categories:
 - 汇总
 slug: gesp-resource-summary
 type: docs
-weight: 2
+weight: -1
 math: true
 ---
 

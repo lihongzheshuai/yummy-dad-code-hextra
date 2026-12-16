@@ -107,6 +107,9 @@ menu:
       pageRef: /cs/cpp
       weight: 302
       parent: 信奥科普      
+    - name: OI闯关 ↗
+      url: "https://oi.coderli.com/"
+      weight: 499
     - name: Blog ↗
       url: "https://www.coderli.com/"
       weight: 500
@@ -130,6 +133,9 @@ menu:
         icon: github
 
 params:
+  description: "OneCoder 信奥与 CCF GESP C++ 1~8级、CSP-J/S、NOIP 系统备考知识库，覆盖考纲精讲、真题解析、经典题单与计算机科学通识科普。"
+  images:
+    - "/images/wechat_qrcode.jpg"
   highlight:
     copy:
       enable: true

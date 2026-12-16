@@ -651,13 +651,419 @@
     `;
   }
 
+  /* ===================== TOOL 3: ASCII & CHAR ARITHMETIC ===================== */
+  let selectedAsciiCode = 71; // 'G'
+
+  function asciiCat(code) {
+    if (code >= 48 && code <= 57) return { cls: "is-num", label: "数字字符 ('0'~'9')" };
+    if (code >= 65 && code <= 90) return { cls: "is-up", label: "大写字母 ('A'~'Z')" };
+    if (code >= 97 && code <= 122) return { cls: "is-lo", label: "小写字母 ('a'~'z')" };
+    return { cls: "is-sym", label: code === 32 ? "空格字符 (' ')" : "标点 / 运算符号" };
+  }
+
+  function renderAsciiInspector(code) {
+    selectedAsciiCode = code;
+    const ch = String.fromCharCode(code);
+    const dispCh = code === 32 ? "空格 (Space)" : `'${ch}'`;
+    const hex = "0x" + code.toString(16).toUpperCase().padStart(2, "0");
+    const bin = code.toString(2).padStart(8, "0");
+    const cat = asciiCat(code);
+    const k = Math.max(-25, Math.min(25, parseInt($("as-shift").value, 10) || 0));
+
+    const ops = [
+      { expr: `int('${code === 32 ? " " : ch}')`, res: `${code}`, desc: "字符强制转 ASCII 整数" },
+      { expr: `char('${code === 32 ? " " : ch}' + 1)`, res: code < 126 ? `'${String.fromCharCode(code + 1)}' (${code + 1})` : "127 (DEL)", desc: "ASCII 码值加 1" },
+    ];
+    if (code >= 48 && code <= 57) {
+      ops.push({ expr: `'${ch}' - '0'`, res: `${code - 48}（整数）`, desc: "数字字符转真实整数（必考！）" });
+    } else if (code >= 65 && code <= 90) {
+      const low = String.fromCharCode(code + 32);
+      const rot = String.fromCharCode(((code - 65 + ((k % 26) + 26)) % 26) + 65);
+      ops.push({ expr: `'${ch}' - 'A' + 'a'`, res: `'${low}' (${code + 32})`, desc: "大写转小写（+32）" });
+      ops.push({ expr: `凯撒移位 (k=${k >= 0 ? "+" + k : k})`, res: `'${rot}' (${rot.charCodeAt(0)})`, desc: "('c'-'A'+k+26)%26+'A'" });
+    } else if (code >= 97 && code <= 122) {
+      const up = String.fromCharCode(code - 32);
+      const rot = String.fromCharCode(((code - 97 + ((k % 26) + 26)) % 26) + 97);
+      ops.push({ expr: `'${ch}' - 'a' + 'A'`, res: `'${up}' (${code - 32})`, desc: "小写转大写（-32）" });
+      ops.push({ expr: `凯撒移位 (k=${k >= 0 ? "+" + k : k})`, res: `'${rot}' (${rot.charCodeAt(0)})`, desc: "('c'-'a'+k+26)%26+'a'" });
+    }
+
+    $("as-inspector").innerHTML = `
+      <div class="wt-subcard-title" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+        <span>🔎 当前选中字符：<strong class="wt-mono">${esc(dispCh)}</strong> · ${cat.label}</span>
+        <span class="wt-mono" style="color:#2563eb;">Dec: ${code} · Hex: ${hex} · Bin: ${bin}</span>
+      </div>
+      <div class="wt-as-ops">
+        ${ops
+          .map(
+            (o) => `<div class="wt-as-op-card">
+            <div class="wt-mono" style="font-weight:700;">${esc(o.expr)} <span style="color:#2563eb;">→ ${esc(o.res)}</span></div>
+            <div style="font-size:11.5px;color:#64748b;margin-top:2px;">${esc(o.desc)}</div>
+          </div>`
+          )
+          .join("")}
+      </div>
+    `;
+
+    document.querySelectorAll(".wt-as-card").forEach((el) => el.classList.toggle("active", Number(el.dataset.acode) === code));
+    document.querySelectorAll(".wt-as-cell").forEach((el) => el.classList.toggle("active", Number(el.dataset.acode) === code));
+  }
+
+  function renderAscii() {
+    const raw = $("as-input").value || "";
+    const chars = [...raw].filter((c) => c.charCodeAt(0) >= 32 && c.charCodeAt(0) <= 126).slice(0, 16);
+    const strip = $("as-cards");
+    if (!chars.length) {
+      strip.innerHTML = '<div class="wt-hint">请输入标准 ASCII 可见字符（英文字母、数字或常用符号）。</div>';
+    } else {
+      strip.innerHTML = chars
+        .map((ch) => {
+          const code = ch.charCodeAt(0);
+          const disp = code === 32 ? "SP" : ch;
+          const hex = "0x" + code.toString(16).toUpperCase().padStart(2, "0");
+          const bin = code.toString(2).padStart(8, "0");
+          return `<button type="button" class="wt-as-card${code === selectedAsciiCode ? " active" : ""}" data-acode="${code}">
+            <div class="wt-as-ch wt-mono">${esc(disp)}</div>
+            <div class="wt-as-dec wt-mono">${code}</div>
+            <div class="wt-as-meta wt-mono">${hex}</div>
+            <div class="wt-as-meta wt-mono">${bin}</div>
+          </button>`;
+        })
+        .join("");
+      strip.querySelectorAll(".wt-as-card").forEach((btn) => {
+        btn.addEventListener("click", () => renderAsciiInspector(Number(btn.dataset.acode)));
+      });
+      if (!chars.some((c) => c.charCodeAt(0) === selectedAsciiCode)) {
+        selectedAsciiCode = chars[0].charCodeAt(0);
+      }
+    }
+
+    const tbl = $("as-table");
+    if (!tbl.childElementCount) {
+      let html = "";
+      for (let code = 32; code <= 126; code++) {
+        const cat = asciiCat(code);
+        const disp = code === 32 ? "SP" : String.fromCharCode(code);
+        html += `<button type="button" class="wt-as-cell ${cat.cls}" data-acode="${code}" title="ASCII ${code} (0x${code.toString(16).toUpperCase()})">
+          <strong class="wt-mono">${esc(disp)}</strong>
+          <span class="wt-mono">${code}</span>
+        </button>`;
+      }
+      tbl.innerHTML = html;
+      tbl.querySelectorAll(".wt-as-cell").forEach((btn) => {
+        btn.addEventListener("click", () => renderAsciiInspector(Number(btn.dataset.acode)));
+      });
+    }
+    renderAsciiInspector(selectedAsciiCode);
+  }
+
+  /* ===================== TOOL 6: MAZE BFS vs DFS VISUALIZER ===================== */
+  const MZ_ROWS = 8;
+  const MZ_COLS = 12;
+  const MZ_START = [1, 1];
+  const MZ_END = [6, 10];
+  const MZ_PRESETS = {
+    compare: [
+      "0,4", "1,4", "2,4", "3,4", "4,4",
+      "2,7", "3,7", "4,7", "5,7", "6,7",
+      "5,2", "5,3", "5,4", "5,5",
+      "1,9", "2,9", "3,9",
+    ],
+    spiral: [
+      "0,3", "1,3", "2,3", "3,3", "4,3", "5,3",
+      "2,5", "2,6", "2,7", "2,8", "2,9",
+      "3,9", "4,9", "5,9", "6,9",
+      "5,5", "5,6", "5,7",
+      "4,5", "6,1", "6,2",
+    ],
+    open: [],
+  };
+  const MZ_CODES = {
+    bfs: [
+      "// BFS 广度优先：队列先进先出，按层扩散保证最短路",
+      "queue<pair<int,int>> q;",
+      "q.push({sx, sy}); vis[sx][sy] = 1;",
+      "while (!q.empty()) {",
+      "  auto cur = q.front(); q.pop(); // 队首出队",
+      "  if (cur == end) break; // 首次到达即最短路径！",
+      "  for (int d = 0; d < 4; d++) { // 扩展上下左右",
+      "    if (valid(nx, ny) && !vis[nx][ny])",
+      "      vis[nx][ny] = 1, q.push({nx, ny});",
+      "  }",
+      "}",
+    ],
+    dfs: [
+      "// DFS 深度优先：栈/递归一条路走到底，碰壁再回溯",
+      "stack<pair<int,int>> st;",
+      "st.push({sx, sy}); vis[sx][sy] = 1;",
+      "while (!st.empty()) {",
+      "  auto cur = st.top(); st.pop(); // 栈顶弹出深入",
+      "  if (cur == end) break; // 找到一条可行路径(未必最短)",
+      "  for (int d = 0; d < 4; d++) { // 邻居压栈待探索",
+      "    if (valid(nx, ny) && !vis[nx][ny])",
+      "      vis[nx][ny] = 1, st.push({nx, ny});",
+      "  }",
+      "}",
+    ],
+  };
+
+  let mzWalls = new Set(MZ_PRESETS.compare);
+  let mzFrames = [];
+  let mzPos = 0;
+  let mzTimer = null;
+
+  function mzKey(r, c) {
+    return `${r},${c}`;
+  }
+
+  function stopMazePlay() {
+    if (mzTimer) {
+      clearInterval(mzTimer);
+      mzTimer = null;
+    }
+    if ($("mz-play")) $("mz-play").textContent = "▶ 播放探索";
+  }
+
+  function buildMazeFrames() {
+    const algo = $("mz-algo").value;
+    const isBfs = algo === "bfs";
+    const sKey = mzKey(MZ_START[0], MZ_START[1]);
+    const eKey = mzKey(MZ_END[0], MZ_END[1]);
+    const dirs = [
+      [-1, 0], [0, 1], [1, 0], [0, -1],
+    ];
+
+    const visited = new Set([sKey]);
+    const parent = Object.create(null);
+    const frontier = [[MZ_START[0], MZ_START[1]]];
+    const frames = [];
+
+    const snap = (opts) => {
+      frames.push({
+        visited: new Set(visited),
+        frontier: frontier.map((x) => x.slice()),
+        cur: opts.cur || null,
+        path: opts.path ? new Set(opts.path) : new Set(),
+        line: opts.line || 0,
+        msg: opts.msg || "",
+        found: !!opts.found,
+        pathLen: opts.pathLen || 0,
+      });
+    };
+
+    snap({
+      line: 2,
+      msg: isBfs
+        ? "BFS 初始化：起点 S(1,1) 入队，准备按步数一层层向外波纹扩散。"
+        : "DFS 初始化：起点 S(1,1) 入栈，准备顺着一个方向一直深入再回溯。",
+    });
+
+    let found = false;
+    while (frontier.length > 0) {
+      const cur = isBfs ? frontier.shift() : frontier.pop();
+      const ck = mzKey(cur[0], cur[1]);
+
+      if (ck === eKey) {
+        const path = [];
+        let p = eKey;
+        while (p) {
+          path.push(p);
+          p = parent[p];
+        }
+        found = true;
+        snap({
+          cur,
+          path,
+          line: 5,
+          found: true,
+          pathLen: path.length - 1,
+          msg: isBfs
+            ? `🎉 BFS 抵达终点 E！保证找到最短路径：共 ${path.length - 1} 步（探索了 ${visited.size} 个格子）。`
+            : `🎯 DFS 找到一条通路：共 ${path.length - 1} 步（探索了 ${visited.size} 个格子，注意 DFS 首条路径往往不是最短路！）。`,
+        });
+        break;
+      }
+
+      const added = [];
+      const iterDirs = isBfs ? dirs : dirs.slice().reverse();
+      for (const [dr, dc] of iterDirs) {
+        const nr = cur[0] + dr;
+        const nc = cur[1] + dc;
+        if (nr < 0 || nr >= MZ_ROWS || nc < 0 || nc >= MZ_COLS) continue;
+        const nk = mzKey(nr, nc);
+        if (mzWalls.has(nk) || visited.has(nk)) continue;
+        visited.add(nk);
+        parent[nk] = ck;
+        frontier.push([nr, nc]);
+        added.push(`(${nr},${nc})`);
+      }
+
+      snap({
+        cur,
+        line: added.length ? 8 : 4,
+        msg: added.length
+          ? `${isBfs ? "队首出队" : "栈顶弹出"} (${cur[0]},${cur[1]})，将新邻居 ${added.join("、")} 加入${isBfs ? "队列" : "栈"}。`
+          : `${isBfs ? "队首出队" : "栈顶弹出"} (${cur[0]},${cur[1]})，四周已探索或遇墙，继续下一个节点。`,
+      });
+    }
+
+    if (!found) {
+      snap({
+        line: 10,
+        msg: `${isBfs ? "队列" : "栈"}已清空，起点 S 与终点 E 之间被障碍墙完全隔断，无法到达！`,
+      });
+    }
+
+    mzFrames = frames;
+    mzPos = 0;
+    renderMazeFrame();
+  }
+
+  function renderMazeFrame() {
+    const algo = $("mz-algo").value;
+    const isBfs = algo === "bfs";
+    const f = mzFrames[mzPos];
+    if (!f) return;
+
+    $("mz-step-counter").textContent = `第 ${mzPos + 1} / ${mzFrames.length} 步 · 点击空白/墙格可实时改图`;
+    const frontierSet = new Set(f.frontier.map((x) => mzKey(x[0], x[1])));
+    const curKey = f.cur ? mzKey(f.cur[0], f.cur[1]) : "";
+    const sKey = mzKey(MZ_START[0], MZ_START[1]);
+    const eKey = mzKey(MZ_END[0], MZ_END[1]);
+
+    let html = "";
+    for (let r = 0; r < MZ_ROWS; r++) {
+      for (let c = 0; c < MZ_COLS; c++) {
+        const k = mzKey(r, c);
+        let cls = "";
+        let txt = "";
+        if (k === sKey) {
+          cls = " is-start";
+          txt = "S";
+        } else if (k === eKey) {
+          cls = " is-end";
+          txt = "E";
+        } else if (mzWalls.has(k)) {
+          cls = " is-wall";
+        } else if (f.path.has(k)) {
+          cls = " is-path";
+          txt = "●";
+        } else if (k === curKey) {
+          cls = " is-cur";
+        } else if (frontierSet.has(k)) {
+          cls = " is-frontier";
+        } else if (f.visited.has(k)) {
+          cls = " is-visited";
+        }
+        html += `<div class="wt-mz-cell wt-mono${cls}" data-mr="${r}" data-mc="${c}" title="(${r},${c})">${txt}</div>`;
+      }
+    }
+    const grid = $("mz-grid");
+    grid.innerHTML = html;
+    grid.querySelectorAll(".wt-mz-cell").forEach((cell) => {
+      cell.addEventListener("click", () => {
+        const r = Number(cell.dataset.mr);
+        const c = Number(cell.dataset.mc);
+        const k = mzKey(r, c);
+        if (k === sKey || k === eKey) return;
+        stopMazePlay();
+        if (mzWalls.has(k)) mzWalls.delete(k);
+        else mzWalls.add(k);
+        buildMazeFrames();
+      });
+    });
+
+    $("mz-narration").textContent = f.msg;
+    $("mz-stats").textContent = `已探索格子：${f.visited.size} · ${isBfs ? "队列" : "栈"}内待探索：${f.frontier.length}${f.found ? ` · 最终路径长度：${f.pathLen} 步` : ""}`;
+
+    $("mz-ds-title").textContent = isBfs ? "📦 当前队列 queue 状态（队首左 → 队尾右）" : "📚 当前栈 stack 状态（栈顶最右，后进先出）";
+    const dsBox = $("mz-ds-box");
+    if (!f.frontier.length) {
+      dsBox.innerHTML = '<span class="wt-hint">空</span>';
+    } else {
+      const items = f.frontier.slice(0, 18);
+      dsBox.innerHTML =
+        items
+          .map((pt, idx) => {
+            const isHead = isBfs ? idx === 0 : idx === items.length - 1;
+            return `<span class="wt-ds-chip${isHead ? " is-head" : ""}">(${pt[0]},${pt[1]})</span>`;
+          })
+          .join("") + (f.frontier.length > 18 ? `<span class="wt-hint">…共 ${f.frontier.length} 个</span>` : "");
+    }
+
+    $("mz-code-title").textContent = isBfs ? "C++11 标准 BFS 模板（带中文注释）" : "C++11 标准 DFS 模板（带中文注释）";
+    const lines = MZ_CODES[algo] || [];
+    $("mz-code").innerHTML = lines
+      .map((ln, i) => {
+        const cmIdx = ln.indexOf("//");
+        const formatted =
+          cmIdx >= 0
+            ? esc(ln.slice(0, cmIdx)) + `<span class="wt-cm">${esc(ln.slice(cmIdx))}</span>`
+            : esc(ln);
+        return `<span class="wt-code-line${i === f.line ? " is-active" : ""}"><span class="wt-ln">${i + 1}</span>${formatted}</span>`;
+      })
+      .join("");
+  }
+
+  function toggleMazePlay() {
+    if (mzTimer) {
+      stopMazePlay();
+      return;
+    }
+    if (mzPos >= mzFrames.length - 1) mzPos = 0;
+    $("mz-play").textContent = "⏸ 暂停";
+    const spd = Number($("mz-speed").value) || 4;
+    const ms = [450, 260, 140, 75, 35][spd - 1] || 75;
+    mzTimer = setInterval(() => {
+      if (mzPos < mzFrames.length - 1) {
+        mzPos++;
+        renderMazeFrame();
+      } else {
+        stopMazePlay();
+      }
+    }, ms);
+  }
+
+  /* ===================== LEVEL FILTERING ===================== */
+  function applyLevelFilter(lvl) {
+    document.querySelectorAll(".wt-lvl-pill").forEach((p) => {
+      p.classList.toggle("active", p.dataset.lvlFilter === lvl);
+    });
+    let firstVisibleTab = null;
+    let activeVisible = false;
+    document.querySelectorAll(".wt-mod-group").forEach((grp) => {
+      let visibleInMod = 0;
+      grp.querySelectorAll(".wt-tab").forEach((btn) => {
+        const lvls = (btn.dataset.lvls || "").split(/\s+/);
+        const show = lvl === "all" || lvls.includes(lvl);
+        btn.hidden = !show;
+        if (show) {
+          visibleInMod++;
+          if (!firstVisibleTab) firstVisibleTab = btn.dataset.wtTab;
+          if (btn.classList.contains("active")) activeVisible = true;
+        }
+      });
+      grp.classList.toggle("is-empty", visibleInMod === 0);
+    });
+    if (!activeVisible && firstVisibleTab) {
+      stopAlgoPlay();
+      stopMazePlay();
+      switchTab(firstVisibleTab);
+    }
+  }
+
   /* ===================== WIRE EVENTS & BOOT ===================== */
   function boot() {
     document.querySelectorAll(".wt-tab").forEach((b) => {
       b.addEventListener("click", () => {
         stopAlgoPlay();
+        stopMazePlay();
         switchTab(b.dataset.wtTab);
       });
+    });
+
+    document.querySelectorAll(".wt-lvl-pill").forEach((p) => {
+      p.addEventListener("click", () => applyLevelFilter(p.dataset.lvlFilter));
     });
 
     // Tool 1 events
@@ -689,7 +1095,19 @@
       });
     });
 
-    // Tool 3 events
+    // Tool 3 (ASCII) events
+    ["as-input", "as-shift"].forEach((id) => {
+      $(id).addEventListener("input", renderAscii);
+      $(id).addEventListener("change", renderAscii);
+    });
+    document.querySelectorAll("[data-as-demo]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $("as-input").value = btn.dataset.asDemo;
+        renderAscii();
+      });
+    });
+
+    // Tool 4 (Algo) events
     $("al-algo").addEventListener("change", () => {
       stopAlgoPlay();
       $("al-target-wrap").hidden = $("al-algo").value !== "bsearch";
@@ -737,7 +1155,7 @@
       }
     });
 
-    // Tool 4 events
+    // Tool 5 (Complexity & Memory) events
     ["cx-n", "cx-tl"].forEach((id) => {
       $(id).addEventListener("input", renderComplexity);
       $(id).addEventListener("change", renderComplexity);
@@ -753,16 +1171,60 @@
       $(id).addEventListener("change", renderMemory);
     });
 
-    // Initial render of all 4 tools
+    // Tool 6 (Maze BFS vs DFS) events
+    $("mz-algo").addEventListener("change", () => {
+      stopMazePlay();
+      buildMazeFrames();
+    });
+    $("mz-preset").addEventListener("change", () => {
+      stopMazePlay();
+      mzWalls = new Set(MZ_PRESETS[$("mz-preset").value] || []);
+      buildMazeFrames();
+    });
+    $("mz-play").addEventListener("click", toggleMazePlay);
+    $("mz-prev").addEventListener("click", () => {
+      stopMazePlay();
+      if (mzPos > 0) {
+        mzPos--;
+        renderMazeFrame();
+      }
+    });
+    $("mz-next").addEventListener("click", () => {
+      stopMazePlay();
+      if (mzPos < mzFrames.length - 1) {
+        mzPos++;
+        renderMazeFrame();
+      }
+    });
+    $("mz-jump-end").addEventListener("click", () => {
+      stopMazePlay();
+      mzPos = mzFrames.length - 1;
+      renderMazeFrame();
+    });
+    $("mz-reset").addEventListener("click", () => {
+      stopMazePlay();
+      mzPos = 0;
+      renderMazeFrame();
+    });
+    $("mz-speed").addEventListener("input", () => {
+      if (mzTimer) {
+        stopMazePlay();
+        toggleMazePlay();
+      }
+    });
+
+    // Initial render of all 6 tools
     renderRadix();
     renderBitwise();
+    renderAscii();
     buildAlgoFrames();
     renderComplexity();
     renderMemory();
+    buildMazeFrames();
 
     // Respect ?tab= URL parameter
     const tab = new URLSearchParams(window.location.search).get("tab");
-    if (["radix", "bit", "algo", "complexity"].includes(tab)) {
+    if (["radix", "bit", "ascii", "algo", "complexity", "maze"].includes(tab)) {
       switchTab(tab, true);
     }
   }

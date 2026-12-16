@@ -14,7 +14,10 @@
   {{- else if or (eq $lv "4") (eq $lv "5") -}}
     {{- $toolUrl = "/tools/?tab=algo" -}}
     {{- $toolText = "配套交互工具：六大排序与二分查找步进动画（同步高亮 C++11 代码）→" -}}
-  {{- else if or (eq $lv "6") (eq $lv "7") (eq $lv "8") -}}
+  {{- else if or (eq $lv "6") (eq $lv "7") -}}
+    {{- $toolUrl = "/tools/?tab=maze" -}}
+    {{- $toolText = "配套交互工具：迷宫 BFS（最短路）vs DFS（深搜回溯）可视化演示 →" -}}
+  {{- else if eq $lv "8" -}}
     {{- $toolUrl = "/tools/?tab=complexity" -}}
     {{- $toolText = "配套交互工具：时间复杂度防 TLE & 数组空间防 MLE 速算器 →" -}}
   {{- end -}}

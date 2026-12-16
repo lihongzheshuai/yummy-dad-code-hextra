@@ -107,6 +107,9 @@ menu:
       pageRef: /cs/cpp
       weight: 302
       parent: 信奥科普      
+    - name: 算法工具
+      pageRef: /tools
+      weight: 498
     - name: OI闯关 ↗
       url: "https://oi.coderli.com/"
       weight: 499

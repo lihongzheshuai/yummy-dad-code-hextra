@@ -1,16 +1,32 @@
-{{- /* 1. Subtle OI-Game cross-link bar (auto-matches GESP level 1-8 when applicable) */ -}}
+{{- /* 1. Subtle OI-Game + Interactive Algorithm Tools cross-link bar */ -}}
 {{- $oiUrl := "https://oi.coderli.com/" -}}
 {{- $oiText := "配套 OI-Game 在线闯关系统：GESP 1~8级 240关刷题、全真模考与六维雷达" -}}
+{{- $toolUrl := "/tools/" -}}
+{{- $toolText := "打开免费算法可视化工具箱（进制补码 / 位运算 / 排序二分动画 / 复杂度防 TLE）→" -}}
 {{- $m := findRE "^/gesp/([1-8])/" .RelPermalink 1 -}}
 {{- if gt (len $m) 0 -}}
   {{- $lv := replaceRE "^/gesp/([1-8])/$" "$1" (index $m 0) -}}
   {{- $oiUrl = printf "https://oi.coderli.com/gesp/level-%s" $lv -}}
   {{- $oiText = printf "学完本篇？去 OI-Game 做 GESP %s级配套互动闯关与历年真题 →" $lv -}}
+  {{- if or (eq $lv "2") (eq $lv "3") -}}
+    {{- $toolUrl = "/tools/?tab=radix" -}}
+    {{- $toolText = "配套交互工具：进制转换、原码反码补码拆解与 C++ 位运算演示 →" -}}
+  {{- else if or (eq $lv "4") (eq $lv "5") -}}
+    {{- $toolUrl = "/tools/?tab=algo" -}}
+    {{- $toolText = "配套交互工具：六大排序与二分查找步进动画（同步高亮 C++11 代码）→" -}}
+  {{- else if or (eq $lv "6") (eq $lv "7") (eq $lv "8") -}}
+    {{- $toolUrl = "/tools/?tab=complexity" -}}
+    {{- $toolText = "配套交互工具：时间复杂度防 TLE & 数组空间防 MLE 速算器 →" -}}
+  {{- end -}}
 {{- end -}}
-<div class="wiki-oi-bar">
+<div class="wiki-oi-bar" style="display:flex;flex-direction:column;gap:8px;">
   <a href="{{ $oiUrl }}" target="_blank" rel="noopener noreferrer">
     <span class="wiki-oi-pill">OI-Game</span>
     <span class="wiki-oi-text">{{ $oiText }}</span>
+  </a>
+  <a href="{{ $toolUrl }}">
+    <span class="wiki-oi-pill" style="background:#0f766e;">算法工具</span>
+    <span class="wiki-oi-text">{{ $toolText }}</span>
   </a>
 </div>
 

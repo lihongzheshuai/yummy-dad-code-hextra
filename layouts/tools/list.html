@@ -1,0 +1,376 @@
+{{ define "main" }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "OneCoder 信奥与 GESP 免费算法可视化工具箱",
+  "url": "https://wiki.coderli.com/tools/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "zh-CN",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+  "description": "面向 CCF GESP 1~8级与 CSP-J/S 备考的免费可视化工具：进制转换与补码分步拆解、C++位运算可视化、六大排序与二分查找动画（同步C++11代码高亮）、时间复杂度防TLE与内存防MLE速查。"
+}
+</script>
+
+<link rel="stylesheet" href="{{ "css/wiki-tools.css" | relURL }}?v=20261216v2">
+
+<div class="wt-shell">
+  <div class="hextra-sidebar-container" hidden></div>
+  <div class="wt-grid">
+    <main class="wt-main">
+      <!-- Hero + Tabs -->
+      <section class="wt-hero">
+        <div class="wt-hero-top">
+          <div>
+            <span class="wt-kicker">100% 免费 · 免登录 · GESP 1~8级 / CSP-J 配套交互工具</span>
+            <h1 class="wt-h1">信奥算法与计算机基础可视化工具箱</h1>
+            <p class="wt-sub">把抽象的进制补码、位运算、排序二分过程和复杂度限制变成看得见、能单步调试的动态演示，纯浏览器本地运行。</p>
+          </div>
+        </div>
+
+        <div class="wt-tabs" role="tablist" aria-label="算法可视化工具切换">
+          <button type="button" class="wt-tab active" data-wt-tab="radix" role="tab" aria-selected="true">
+            <span>🔢 进制 &amp; 原反补码</span>
+            <span class="wt-tab-lvl">2~3级</span>
+          </button>
+          <button type="button" class="wt-tab" data-wt-tab="bit" role="tab" aria-selected="false">
+            <span>⚡ 位运算演示</span>
+            <span class="wt-tab-lvl">3级</span>
+          </button>
+          <button type="button" class="wt-tab" data-wt-tab="algo" role="tab" aria-selected="false">
+            <span>🎬 排序 &amp; 二分动画</span>
+            <span class="wt-tab-lvl">3~5级</span>
+          </button>
+          <button type="button" class="wt-tab" data-wt-tab="complexity" role="tab" aria-selected="false">
+            <span>⏱️ 复杂度 &amp; 内存</span>
+            <span class="wt-tab-lvl">CSP</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================== TOOL 1: RADIX & TWO'S COMPLEMENT ===================== -->
+      <section id="wt-panel-radix" class="wt-panel active" role="tabpanel">
+        <div class="wt-card">
+          <div class="wt-card-head">
+            <h2 class="wt-h2">进制转换 &amp; 原码 / 反码 / 补码分步拆解</h2>
+            <span class="wt-hint">输入任意整数，即时查看短除法过程与补码逐位变化</span>
+          </div>
+
+          <div class="wt-form-row">
+            <label class="wt-field" style="flex:1.4;min-width:190px;">
+              <span>输入数值</span>
+              <input id="rx-input" class="wt-input wt-mono" type="text" value="-42" placeholder="如 42、-42、101010、2A">
+            </label>
+            <label class="wt-field" style="min-width:140px;">
+              <span>输入进制</span>
+              <select id="rx-base" class="wt-select">
+                <option value="10" selected>十进制 (Dec)</option>
+                <option value="2">二进制 (Bin)</option>
+                <option value="8">八进制 (Oct)</option>
+                <option value="16">十六进制 (Hex)</option>
+              </select>
+            </label>
+            <label class="wt-field" style="min-width:130px;">
+              <span>机器字长</span>
+              <select id="rx-bits" class="wt-select">
+                <option value="8" selected>8 位 (signed char)</option>
+                <option value="16">16 位 (short)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="wt-chip-row">
+            <span class="wt-chip-lbl">常考示例：</span>
+            <button type="button" class="wt-chip" data-rx-demo="42|10">42（正数）</button>
+            <button type="button" class="wt-chip" data-rx-demo="-42|10">-42（负数补码）</button>
+            <button type="button" class="wt-chip" data-rx-demo="-1|10">-1（全 1 补码）</button>
+            <button type="button" class="wt-chip" data-rx-demo="-128|10">-128（8位边界）</button>
+            <button type="button" class="wt-chip" data-rx-demo="255|10">255（0xFF）</button>
+            <button type="button" class="wt-chip" data-rx-demo="101101|2">101101₂</button>
+            <button type="button" class="wt-chip" data-rx-demo="7F|16">7F₁₆</button>
+          </div>
+
+          <div id="rx-error" class="wt-alert" hidden></div>
+
+          <div class="wt-kpi-4" id="rx-results"></div>
+
+          <div class="wt-split-2" style="margin-top:16px;">
+            <div class="wt-subcard">
+              <div class="wt-subcard-title">📐 除 2 取余短除法拆解（|N| → 二进制）</div>
+              <div id="rx-steps" class="wt-steps-box"></div>
+            </div>
+            <div class="wt-subcard">
+              <div class="wt-subcard-title">🧩 原码 → 反码 → 补码 逐位拆解（红色为符号位）</div>
+              <div id="rx-comp" class="wt-comp-box"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TOOL 2: C++ BITWISE VISUALIZER ===================== -->
+      <section id="wt-panel-bit" class="wt-panel" role="tabpanel" hidden>
+        <div class="wt-card">
+          <div class="wt-card-head">
+            <h2 class="wt-h2">C++ 位运算逐位可视化计算器</h2>
+            <span class="wt-hint">上下对齐看清每一位二进制如何变化</span>
+          </div>
+
+          <div class="wt-form-row">
+            <label class="wt-field" style="min-width:120px;">
+              <span>整数 A</span>
+              <input id="bt-a" class="wt-input wt-mono" type="number" value="42">
+            </label>
+            <label class="wt-field" style="min-width:160px;">
+              <span>位运算符</span>
+              <select id="bt-op" class="wt-select wt-mono">
+                <option value="&" selected>A &amp; B（按位与 AND）</option>
+                <option value="|">A | B（按位或 OR）</option>
+                <option value="^">A ^ B（按位异或 XOR）</option>
+                <option value="~">~A（按位取反 NOT）</option>
+                <option value="<<">A &lt;&lt; k（左移 k 位）</option>
+                <option value=">>">A &gt;&gt; k（算术右移 k 位）</option>
+              </select>
+            </label>
+            <label class="wt-field" id="bt-b-wrap" style="min-width:120px;">
+              <span id="bt-b-label">整数 B</span>
+              <input id="bt-b" class="wt-input wt-mono" type="number" value="15">
+            </label>
+            <label class="wt-field" style="min-width:110px;">
+              <span>显示位宽</span>
+              <select id="bt-bits" class="wt-select">
+                <option value="8" selected>8 位</option>
+                <option value="16">16 位</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="wt-chip-row">
+            <span class="wt-chip-lbl">竞赛高频技巧一键演示：</span>
+            <button type="button" class="wt-chip" data-bt-demo="43|&|1">判断奇偶 (n &amp; 1)</button>
+            <button type="button" class="wt-chip" data-bt-demo="16|&|15">判断 2 的幂 n&amp;(n-1)</button>
+            <button type="button" class="wt-chip" data-bt-demo="12|&|-12">lowbit = n &amp; (-n)</button>
+            <button type="button" class="wt-chip" data-bt-demo="42|^|42">同数异或归零 (a ^ a)</button>
+            <button type="button" class="wt-chip" data-bt-demo="5|<<|3">左移乘 8 (5 &lt;&lt; 3)</button>
+            <button type="button" class="wt-chip" data-bt-demo="42|>>|1">右移除 2 (42 &gt;&gt; 1)</button>
+            <button type="button" class="wt-chip" data-bt-demo="5|~|0">按位取反 (~5 = -6)</button>
+          </div>
+
+          <div id="bt-expr-banner" class="wt-expr-banner wt-mono"></div>
+          <div id="bt-grid-wrap" class="wt-bit-matrix-wrap"></div>
+          <div id="bt-rule-note" class="wt-note-box"></div>
+        </div>
+      </section>
+
+      <!-- ===================== TOOL 3: SORTING & BINARY SEARCH SANDBOX ===================== -->
+      <section id="wt-panel-algo" class="wt-panel" role="tabpanel" hidden>
+        <div class="wt-card">
+          <div class="wt-card-head">
+            <h2 class="wt-h2">排序 &amp; 二分查找步进动画沙盒（同步高亮 C++11 代码）</h2>
+            <span id="al-step-counter" class="wt-mono wt-hint">第 0 / 0 步</span>
+          </div>
+
+          <div class="wt-form-row">
+            <label class="wt-field" style="min-width:170px;">
+              <span>选择算法</span>
+              <select id="al-algo" class="wt-select">
+                <option value="bubble" selected>冒泡排序 (Bubble Sort)</option>
+                <option value="selection">选择排序 (Selection Sort)</option>
+                <option value="insertion">插入排序 (Insertion Sort)</option>
+                <option value="merge">归并排序 (Merge Sort)</option>
+                <option value="quick">快速排序 (Quick Sort)</option>
+                <option value="bsearch">二分查找 (Binary Search)</option>
+              </select>
+            </label>
+            <label class="wt-field" style="flex:1.4;min-width:200px;">
+              <span>数组元素（逗号或空格分隔，4~14个）</span>
+              <input id="al-arr" class="wt-input wt-mono" type="text" value="38, 19, 54, 12, 46, 27, 8, 63">
+            </label>
+            <label class="wt-field" id="al-target-wrap" style="min-width:105px;" hidden>
+              <span>查找目标</span>
+              <input id="al-target" class="wt-input wt-mono" type="number" value="27">
+            </label>
+          </div>
+
+          <div class="wt-ctrl-bar">
+            <button id="al-play" type="button" class="wt-btn-primary">▶ 播放动画</button>
+            <button id="al-prev" type="button" class="wt-btn">← 上一步</button>
+            <button id="al-next" type="button" class="wt-btn">下一步 →</button>
+            <button id="al-reset" type="button" class="wt-btn">↺ 重置</button>
+            <button id="al-random" type="button" class="wt-btn">🎲 随机数组</button>
+            <label class="wt-speed-ctrl">
+              <span>速度</span>
+              <input id="al-speed" type="range" min="1" max="5" value="3">
+            </label>
+          </div>
+
+          <div class="wt-algo-layout">
+            <div class="wt-algo-stage">
+              <div class="wt-legend">
+                <span><i class="wt-dot is-def"></i>普通</span>
+                <span><i class="wt-dot is-cmp"></i>正在比较</span>
+                <span><i class="wt-dot is-swp"></i>交换/选中</span>
+                <span><i class="wt-dot is-done"></i>已就位/命中</span>
+              </div>
+              <div id="al-bars" class="wt-bars"></div>
+              <div id="al-narration" class="wt-narration">点击「播放动画」或「下一步」开始单步演示。</div>
+              <div id="al-stats" class="wt-algo-stats wt-mono"></div>
+            </div>
+            <div class="wt-code-panel">
+              <div class="wt-code-head">
+                <span class="wt-mono">C++11 同步高亮代码（带中文注释）</span>
+              </div>
+              <pre id="al-code" class="wt-code-pre wt-mono"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TOOL 4: COMPLEXITY & MEMORY GUARD ===================== -->
+      <section id="wt-panel-complexity" class="wt-panel" role="tabpanel" hidden>
+        <div class="wt-card">
+          <div class="wt-card-head">
+            <h2 class="wt-h2">时间复杂度防 TLE 速算器</h2>
+            <span class="wt-hint">C++ 评测机 1 秒通常约执行 1×10⁸ 次简单运算</span>
+          </div>
+
+          <div class="wt-form-row">
+            <label class="wt-field" style="flex:1.2;min-width:190px;">
+              <span>题目数据规模 N</span>
+              <input id="cx-n" class="wt-input wt-mono" type="number" min="1" max="1000000000000" value="100000">
+            </label>
+            <label class="wt-field" style="min-width:150px;">
+              <span>题目时间限制 (秒)</span>
+              <select id="cx-tl" class="wt-select wt-mono">
+                <option value="0.5">0.5 s (约 5×10⁷)</option>
+                <option value="1" selected>1.0 s (约 1×10⁸)</option>
+                <option value="2">2.0 s (约 2×10⁸)</option>
+                <option value="3">3.0 s (约 3×10⁸)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="wt-chip-row">
+            <span class="wt-chip-lbl">常见竞赛数据范围：</span>
+            <button type="button" class="wt-chip" data-cx-n="20">N = 20</button>
+            <button type="button" class="wt-chip" data-cx-n="100">N = 100</button>
+            <button type="button" class="wt-chip" data-cx-n="500">N = 500</button>
+            <button type="button" class="wt-chip" data-cx-n="5000">N = 5,000</button>
+            <button type="button" class="wt-chip" data-cx-n="100000">N = 10⁵</button>
+            <button type="button" class="wt-chip" data-cx-n="1000000">N = 10⁶</button>
+            <button type="button" class="wt-chip" data-cx-n="1000000000">N = 10⁹</button>
+          </div>
+
+          <div class="wt-table-wrap" style="margin-top:12px;">
+            <table class="wt-table">
+              <thead>
+                <tr>
+                  <th>时间复杂度</th>
+                  <th class="num">预计基本运算次数</th>
+                  <th>1 秒能否通过？</th>
+                  <th>典型对应算法（GESP / CSP-J）</th>
+                </tr>
+              </thead>
+              <tbody id="cx-tbody"></tbody>
+            </table>
+          </div>
+
+          <hr class="wt-sep">
+
+          <div class="wt-card-head">
+            <h2 class="wt-h2">💾 数组空间防 MLE &amp; 整型防爆 int 速查</h2>
+            <span class="wt-hint">常规评测内存限制：128 MB / 256 MB</span>
+          </div>
+
+          <div class="wt-form-row">
+            <label class="wt-field" style="min-width:150px;">
+              <span>数组元素类型</span>
+              <select id="mem-type" class="wt-select wt-mono">
+                <option value="4" selected>int (4 字节)</option>
+                <option value="8">long long (8 字节)</option>
+                <option value="8">double (8 字节)</option>
+                <option value="1">char / bool (1 字节)</option>
+                <option value="2">short (2 字节)</option>
+              </select>
+            </label>
+            <label class="wt-field" style="min-width:150px;">
+              <span>第 1 维长度</span>
+              <input id="mem-d1" class="wt-input wt-mono" type="number" min="1" value="1000">
+            </label>
+            <label class="wt-field" style="min-width:150px;">
+              <span>第 2 维长度（一维填 1）</span>
+              <input id="mem-d2" class="wt-input wt-mono" type="number" min="1" value="1000">
+            </label>
+          </div>
+          <div id="mem-result" class="wt-kpi-4" style="margin-top:10px;"></div>
+
+          <div class="wt-note-box" style="margin-top:12px;">
+            <strong>防爆 <code>int</code> 黄金口诀：</strong>
+            <code>int</code> 上限约 <strong>2.14 × 10⁹</strong>（21 亿）；只要中间结果可能出现 <code>10⁵ × 10⁵ = 10¹⁰</code>、累加和超 20 亿、或前缀和/方案数取模前相乘，<strong>务必果断改用 <code>long long</code>（上限约 9.22 × 10¹⁸）！</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Native In-Article Ad Unit below interactive results -->
+      <div class="wiki-ad-slot" style="margin: 20px 0 12px;">
+        <ins class="adsbygoogle"
+             style="display:block; text-align:center;"
+             data-ad-layout="in-article"
+             data-ad-format="fluid"
+             data-ad-client="ca-pub-7615326632728696"
+             data-ad-slot="2477304429"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+
+      <!-- Bottom Multiplex Recommendation Grid -->
+      <div class="wiki-ad-slot" style="margin: 14px 0 6px;">
+        <ins class="adsbygoogle"
+             style="display:block;"
+             data-ad-format="autorelaxed"
+             data-ad-client="ca-pub-7615326632728696"
+             data-ad-slot="9994356075"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </main>
+
+    <!-- Right Sticky Sidebar (Desktop High-Viewability Rail) -->
+    <aside class="wt-side">
+      <div class="wt-side-sticky">
+        <div class="wt-side-card">
+          <div class="wt-side-title">配套备考直达</div>
+          <div class="wt-side-links">
+            <a href="{{ "/gesp/3/" | relURL }}">📘 GESP 3级：进制与位运算 <span>→</span></a>
+            <a href="{{ "/gesp/4/" | relURL }}">📗 GESP 4级：排序与复杂度 <span>→</span></a>
+            <a href="{{ "/gesp/5/" | relURL }}">📙 GESP 5级：二分与数论 <span>→</span></a>
+            <a href="{{ "/gesp/gesp-resource-summary/" | relURL }}">📚 GESP 1~8级总资源汇总 <span>→</span></a>
+            <a href="https://oi.coderli.com/" target="_blank" rel="noopener noreferrer">🎮 OI-Game 240关实战刷题 <span>↗</span></a>
+          </div>
+        </div>
+
+        <div class="wt-side-card" style="margin-top: 14px;">
+          <div class="wt-side-title">GESP 考前防丢分速记</div>
+          <ul class="wt-cheat-list">
+            <li>正数<strong>原码 = 反码 = 补码</strong>；负数补码 = 反码 + 1。</li>
+            <li>8 位有符号范围 <code>-128 ~ 127</code>，<code>1000 0000</code> 规定为 <code>-128</code>。</li>
+            <li>C++ 位运算优先级<strong>低于</strong>比较运算符，务必加括号：<code>(n &amp; 1) == 1</code>。</li>
+            <li>1 秒稳过上限约 <strong>10⁸</strong> 次运算；防爆 <code>int</code> 优先开 <code>long long</code>。</li>
+          </ul>
+        </div>
+
+        <!-- Dedicated Desktop Sticky Sidebar Display Ad (6734143049) -->
+        <div class="wiki-ad-slot" style="margin-top: 14px;">
+          <ins class="adsbygoogle"
+               style="display:block;"
+               data-ad-client="ca-pub-7615326632728696"
+               data-ad-slot="6734143049"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script src="{{ "js/wiki-tools.js" | relURL }}?v=20261216v2" defer></script>
+{{ end }}

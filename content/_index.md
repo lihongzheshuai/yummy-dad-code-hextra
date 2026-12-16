@@ -48,6 +48,7 @@ toc: false
 ## 刷题与站群
 
 {{< cards >}}
+{{< card link="tools/" title="算法可视化工具箱" subtitle="进制补码拆解、位运算、排序二分动画与复杂度速查" icon="sparkles" >}}
 {{< card link="https://oi.coderli.com/" title="OI-Game 在线闯关" subtitle="GESP 1~8级 240关刷题、全真模考与六维雷达" icon="academic-cap" >}}
 {{< card link="https://www.coderli.com/" title="OneCoder 主站博客" subtitle="算法专题、AI 工程与 Java 架构深度文章" icon="globe-alt" >}}
 {{< card link="https://invest.coderli.com/" title="投资思考实验室" subtitle="A股龙虎榜、公募基金与量化观察复盘" icon="chart-bar" >}}

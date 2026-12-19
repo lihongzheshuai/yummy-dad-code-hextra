@@ -15,7 +15,6 @@ slug: gesp-knowledge-scanf-printf-floatnumber
 type: docs
 weight: 11
 image: /images/post/gesp/gesp-1.png
-canonical: "https://www.coderli.com/gesp-knowledge-scanf-printf-floatnumber/"
 aliases:
   - "/gesp/1/knowledge/gesp-knowledge-scanf-printf-floatnumber/"
 ---

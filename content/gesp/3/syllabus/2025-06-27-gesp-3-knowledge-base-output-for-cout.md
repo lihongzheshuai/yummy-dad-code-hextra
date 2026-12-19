@@ -15,7 +15,6 @@ type: docs
 weight: 20
 math: true
 mermaid: true
-canonical: "https://www.coderli.com/gesp-3-knowledge-base-output-for-cout/"
 aliases:
   - "/gesp/3/knowledge/gesp-3-knowledge-base-output-for-cout/"
 ---

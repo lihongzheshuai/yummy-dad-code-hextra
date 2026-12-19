@@ -14,7 +14,6 @@ categories:
 slug: gesp-knowledge-cout-printf
 type: docs
 weight: 13
-canonical: "https://www.coderli.com/gesp-knowledge-cout-printf/"
 aliases:
   - "/gesp/1/knowledge/gesp-knowledge-cout-printf/"
 ---

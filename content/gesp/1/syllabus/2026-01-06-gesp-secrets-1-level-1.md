@@ -15,7 +15,6 @@ slug: gesp-secrets-1-level-1
 type: docs
 weight: -1
 math: true
-canonical: "https://www.coderli.com/gesp-secrets-1-level-1/"
 aliases:
   - "/gesp/secrets/gesp-secrets-1-level-1/"
 ---

@@ -14,7 +14,6 @@ categories:
 slug: gesp-knowledge-bool
 type: docs
 weight: 12
-canonical: "https://www.coderli.com/gesp-knowledge-bool/"
 aliases:
   - "/gesp/1/knowledge/gesp-knowledge-bool/"
 ---

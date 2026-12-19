@@ -1,0 +1,117 @@
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  {{- $noindex := .Params.noindex | default false -}}
+  {{ if and (hugo.IsProduction) (not $noindex) -}}
+    <meta name="robots" content="index, follow" />
+  {{ else -}}
+    <meta name="robots" content="noindex, nofollow" />
+  {{ end -}}
+  {{ partialCached "favicons.html" . -}}
+  {{- /* SEO-enriched <title> with GESP level / contest tag while keeping sidebar linkTitle short */ -}}
+  {{- $seoTitle := .Title -}}
+  {{- if and .IsPage (not .IsHome) -}}
+    {{- $rel := .RelPermalink -}}
+    {{- $suffix := "" -}}
+    {{- $lvMap := dict "1" "一级" "2" "二级" "3" "三级" "4" "四级" "5" "五级" "6" "六级" "7" "七级" "8" "八级" -}}
+    {{- with findRE `^/gesp/([1-8])/(syllabus|practice|codereal)/` $rel 1 -}}
+      {{- $parts := split (index . 0) "/" -}}
+      {{- $lv := index $lvMap (index $parts 2) | default (printf "%s级" (index $parts 2)) -}}
+      {{- $sec := index $parts 3 -}}
+      {{- if not (strings.Contains (upper $seoTitle) "GESP") -}}
+        {{- if eq $sec "syllabus" -}}
+          {{- $suffix = printf " | GESP%s考点精讲" $lv -}}
+        {{- else if eq $sec "codereal" -}}
+          {{- $suffix = printf " | GESP%s真题解析" $lv -}}
+        {{- else if eq $sec "practice" -}}
+          {{- $suffix = printf " | GESP%s题解" $lv -}}
+        {{- end -}}
+      {{- end -}}
+    {{- else -}}
+      {{- if and (hasPrefix $rel "/csp/j/") (not (strings.Contains (upper $seoTitle) "CSP")) -}}
+        {{- $suffix = " | CSP-J真题解析" -}}
+      {{- else if and (hasPrefix $rel "/noirelated/noip/") (not (strings.Contains (upper $seoTitle) "NOIP")) -}}
+        {{- $suffix = " | NOIP真题解析" -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $seoTitle = printf "%s%s" $seoTitle $suffix -}}
+  {{- end -}}
+  <title>
+    {{- if .IsHome -}}
+      {{ .Site.Title }} – GESP 1~8级考纲精讲与CSP/NOIP信奥题库
+    {{- else -}}
+      {{ with $seoTitle }}{{ . }} – {{ end }}{{ .Site.Title }}
+    {{- end -}}
+  </title>
+  <meta name="description" content="{{ partial "utils/page-description.html" . }}" />
+
+  {{- with .Params.canonical -}}
+    <link rel="canonical" href="{{ . }}" itemprop="url" />
+  {{- else -}}
+    <link rel="canonical" href="{{ .Permalink }}" itemprop="url" />
+  {{- end -}}
+
+  {{- partial "opengraph.html" . -}}
+  {{- partial "schema.html" . -}}
+  {{- partial "twitter_cards.html" . -}}
+
+  {{- $mainCss := resources.Get "css/compiled/main.css" -}}
+  {{- $customCss := resources.Get "css/custom.css" -}}
+  {{- $variablesCss := resources.Get "css/variables.css" | resources.ExecuteAsTemplate "css/variables.css" . -}}
+
+  {{- /* Production build */ -}}
+  {{- if hugo.IsProduction }}
+    {{- $styles := slice $variablesCss $mainCss $customCss | resources.Concat "css/compiled/main.css" | minify | fingerprint }}
+    <link rel="preload" href="{{ $styles.RelPermalink }}" as="style" integrity="{{ $styles.Data.Integrity }}" />
+    <link href="{{ $styles.RelPermalink }}" rel="stylesheet" integrity="{{ $styles.Data.Integrity }}" />
+  {{- else if eq hugo.Environment "theme" }}
+    {{- $devStyles := resources.Get "css/styles.css" | postCSS (dict "inlineImports" true) }}
+    <link href="{{ $devStyles.RelPermalink }}" rel="stylesheet" />
+    <link href="{{ $variablesCss.RelPermalink }}" rel="stylesheet" />
+    <link href="{{ $customCss.RelPermalink }}" rel="stylesheet" />
+  {{- else }}
+    {{- $styles := resources.Get "css/compiled/main.css" -}}
+    <link href="{{ $styles.RelPermalink }}" rel="stylesheet" />
+    <link href="{{ $variablesCss.RelPermalink }}" rel="stylesheet" />
+    <link href="{{ $customCss.RelPermalink }}" rel="stylesheet" />
+  {{- end }}
+
+  <!-- Google Analytics -->
+  {{- if and hugo.IsProduction .Site.Config.Services.GoogleAnalytics.ID }}
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+    {{ partial "google-analytics.html" . -}}
+  {{- end }}
+
+  <script>
+    /* Initialize light/dark mode */
+    const defaultTheme = '{{ site.Params.theme.default | default `system`}}';
+    const setDarkTheme = () => {
+      document.documentElement.classList.add("dark");
+      document.documentElement.style.colorScheme = "dark";
+    }
+    const setLightTheme = () => {
+      document.documentElement.classList.remove("dark");
+      document.documentElement.style.colorScheme = "light";
+    }
+    if ("color-theme" in localStorage) {
+      localStorage.getItem("color-theme") === "dark" ? setDarkTheme() : setLightTheme();
+    } else {
+      defaultTheme === "dark" ? setDarkTheme() : setLightTheme();
+      if (defaultTheme === "system") {
+        window.matchMedia("(prefers-color-scheme: dark)").matches ? setDarkTheme() : setLightTheme();
+      }
+    }
+  </script>
+
+  <!-- Math engine -->
+  {{ $noop := .WordCount -}}
+  {{- $engine := site.Params.math.engine | default "katex" -}}
+  {{ if and (.Page.Store.Get "hasMath") (eq $engine "katex") -}}
+    {{ partialCached "scripts/katex.html" . -}}
+  {{ else if and (.Page.Store.Get "hasMath") (eq $engine "mathjax") -}}
+    {{ partialCached "scripts/mathjax.html" . -}}
+  {{ end -}}
+
+  {{ partial "utils/page-width-override.html" . }}
+  {{ partial "custom/head-end.html" . -}}
+</head>

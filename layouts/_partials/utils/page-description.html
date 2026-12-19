@@ -1,0 +1,25 @@
+{{- /* Clean SEO meta description without KaTeX triple-rendered math garbage */ -}}
+{{- if .Description -}}
+  {{- .Description | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 -}}
+{{- else if .IsHome -}}
+  {{- .Site.Params.description | plainify | htmlUnescape | strings.TrimSpace -}}
+{{- else -}}
+  {{- $raw := .RawContent -}}
+  {{- $raw = replaceRE `(?s)\{\{<.*?>\}\}` " " $raw -}}
+  {{- $raw = replaceRE `(?s)\{\{%.*?%\}\}` " " $raw -}}
+  {{- $raw = replaceRE "(?s)```.*?```" " " $raw -}}
+  {{- $raw = replaceRE `(?s)\$\$.*?\$\$` " " $raw -}}
+  {{- $raw = replaceRE `\$([^$\n]{1,60})\$` "$1" $raw -}}
+  {{- $raw = replaceRE `!\[[^\]]*\]\([^)]*\)` " " $raw -}}
+  {{- $raw = replaceRE `\[([^\]]+)\]\([^)]*\)` "$1" $raw -}}
+  {{- $raw = replaceRE `(?m)^#+\s*` "" $raw -}}
+  {{- $raw = replaceRE `(?m)^>\s*` "" $raw -}}
+  {{- $raw = replaceRE `<!--.*?-->` " " $raw -}}
+  {{- $raw = replaceRE "[*_`~]+" "" $raw -}}
+  {{- $clean := $raw | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+  {{- if $clean -}}
+    {{- $clean | truncate 155 -}}
+  {{- else -}}
+    {{- .Site.Params.description | plainify | htmlUnescape | strings.TrimSpace -}}
+  {{- end -}}
+{{- end -}}

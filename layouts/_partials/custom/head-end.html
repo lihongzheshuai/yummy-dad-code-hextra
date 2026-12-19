@@ -1,5 +1,6 @@
-<!-- 百度站点验证-->
+<!-- 百度站点验证 & Google Search Console 验证 -->
 <meta name="baidu-site-verification" content="codeva-2bqme5wHA3" />
+<meta name="google-site-verification" content="EQxpnRQ0t7ULCtknIN_oBRlo8FXtZsL-OaiUcI50_wU" />
 
 <!-- SEO JSON-LD Structured Data (BreadcrumbList + TechArticle) -->
 {{- $crumbs := slice -}}
@@ -12,7 +13,7 @@
 {{- $breadcrumbLd := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs -}}
 <script type="application/ld+json">{{ $breadcrumbLd | jsonify | safeJS }}</script>
 {{- if .IsPage -}}
-  {{- $desc := .Description | default (.Site.Params.description | default "") -}}
+  {{- $desc := partial "utils/page-description.html" . -}}
   {{- $articleLd := dict
     "@context" "https://schema.org"
     "@type" "TechArticle"
@@ -21,7 +22,7 @@
     "url" .Permalink
     "inLanguage" "zh-CN"
     "author" (dict "@type" "Person" "name" "OneCoder" "url" "https://www.coderli.com/")
-    "publisher" (dict "@type" "Organization" "name" "OneCoder 日积月累" "url" "https://wiki.coderli.com/")
+    "publisher" (dict "@type" "Organization" "name" "OneCoder 信奥 Wiki" "url" "https://wiki.coderli.com/")
   -}}
   {{- if not .Date.IsZero -}}
     {{- $articleLd = merge $articleLd (dict "datePublished" (.Date.Format "2006-01-02T15:04:05+08:00")) -}}

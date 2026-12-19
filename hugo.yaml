@@ -1,6 +1,6 @@
 baseURL: https://wiki.coderli.com/
 # Hugo configuration file
-title: 【# 日积月累】
+title: OneCoder 信奥 Wiki
 
 # import hextra as module
 module:
@@ -132,7 +132,7 @@ menu:
 params:
   description: "OneCoder 信奥与 CCF GESP C++ 1~8级、CSP-J/S、NOIP 系统备考知识库，覆盖考纲精讲、真题解析、经典题单与计算机科学通识科普。"
   images:
-    - "/images/wechat_qrcode.jpg"
+    - "/images/gesp_csp_knowledge_default_cover.png"
   highlight:
     copy:
       enable: true

@@ -1,6 +1,6 @@
 ---
 title: GESP C++
-next: 2024-09-07-gesp-config-g++
+next: guide/
 ---
 
 CCF(中国计算机学会), [GESP(CCF编程能力等级认证)](https://gesp.ccf.org.cn/) C++认证学习资料。
@@ -14,7 +14,7 @@ CCF(中国计算机学会), [GESP(CCF编程能力等级认证)](https://gesp.ccf
 - 各级练习题清单：均为本人带孩子亲自练习通过的题，不一定最合理，但至少能让我的孩子通过对应等级考试。
 
 {{< cards >}}
-  {{< card link="gesp-config-g-/" title="基础准备" icon="book-open" >}}
+  {{< card link="guide/" title="备考指南与入门" subtitle="环境配置、最新考纲解读与学习资源汇总" icon="bookmark" >}}
   {{< card link="1" title="一级" icon="book-open" >}}
   {{< card link="2" title="二级" icon="book-open" >}}
   {{< card link="3" title="三级" icon="book-open" >}}
@@ -23,8 +23,7 @@ CCF(中国计算机学会), [GESP(CCF编程能力等级认证)](https://gesp.ccf
   {{< card link="6" title="六级" icon="book-open" >}}
   {{< card link="7" title="七级" icon="book-open" >}}
   {{< card link="8" title="八级" icon="book-open" >}}
-  {{< card link="arsenal" title="编程必备武器库" icon="book-open" >}}
-  {{< card link="secrets" title="考纲考点揭秘" icon="book-open" >}}
+  {{< card link="arsenal" title="编程必备武器库" icon="code" >}}
 {{< /cards >}}
 
 ## 【亲子编程GESP】微信公众号

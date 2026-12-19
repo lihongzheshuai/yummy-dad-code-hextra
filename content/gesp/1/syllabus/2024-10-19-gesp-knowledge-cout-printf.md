@@ -13,8 +13,10 @@ categories:
 - 一级
 slug: gesp-knowledge-cout-printf
 type: docs
-weight: 3
+weight: 13
 canonical: "https://www.coderli.com/gesp-knowledge-cout-printf/"
+aliases:
+  - "/gesp/1/knowledge/gesp-knowledge-cout-printf/"
 ---
 一道简单循环输出练习题([BCQM3148，循环输出](https://www.coderli.com/gesp-1-bcqm3148/))，由于cout的代码超时问题，让我注意到二者在使用上的差异，遂查阅研究如下。
 

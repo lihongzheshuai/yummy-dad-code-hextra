@@ -12,12 +12,12 @@ categories:
 - 经验交流
 slug: gesp-common-levels-1-5-guide
 type: docs
-weight: 18
+weight: 3
 math: true
 canonical: "https://www.coderli.com/gesp-common-levels-1-5-guide/"
+aliases:
+  - "/gesp/secrets/gesp-common-levels-1-5-guide/"
 ---
-
-
 根据过往真题（截至2025年9月）的整理与分析，我们总结了GESP 1级到5级编程题的核心考点、常见题型及备考建议。同时，我们将历年真题进行了详细分类，帮助各位考生更有针对性地进行复习。
 
 ## GESP 一级：语法基础与简单逻辑

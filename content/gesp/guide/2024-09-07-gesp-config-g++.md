@@ -13,12 +13,14 @@ categories:
 - 一级
 slug: gesp-config-g++
 type: docs
-weight: -2
+weight: 1
 prev: /
 next: gesp/1/
 canonical: "https://www.coderli.com/gesp-config-g++/"
+aliases:
+  - "/gesp/gesp-config-g-/"
+  - "/gesp/gesp-config-g++/"
 ---
-
 本系列用于记录与孩子共同成长学习GESP的过程和练习，希望能有所积累给我和孩子形成一份资产沉淀。
 
 <!--more-->

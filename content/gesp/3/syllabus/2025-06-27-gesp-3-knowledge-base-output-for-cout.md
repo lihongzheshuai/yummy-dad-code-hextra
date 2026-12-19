@@ -12,10 +12,12 @@ categories:
 - 三级
 slug: gesp-3-knowledge-base-output-for-cout
 type: docs
-weight: 2
+weight: 20
 math: true
 mermaid: true
 canonical: "https://www.coderli.com/gesp-3-knowledge-base-output-for-cout/"
+aliases:
+  - "/gesp/3/knowledge/gesp-3-knowledge-base-output-for-cout/"
 ---
 GESP C++三级考试大纲中，涉及进制转换的内容，之前在考纲介绍中重点针对进制转换的数学方法进行了介绍，在进行真题练习的过程中，发现其中涉及不少`cout`函数进制输出的题目，因此本文对此进行总结分享。
 

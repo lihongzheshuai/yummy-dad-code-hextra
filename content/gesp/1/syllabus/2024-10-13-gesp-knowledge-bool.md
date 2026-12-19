@@ -13,8 +13,10 @@ categories:
 - 一级
 slug: gesp-knowledge-bool
 type: docs
-weight: 2
+weight: 12
 canonical: "https://www.coderli.com/gesp-knowledge-bool/"
+aliases:
+  - "/gesp/1/knowledge/gesp-knowledge-bool/"
 ---
 布尔型变量是GESP大纲中一级知识点要求，孩子之前对于这个类型的变量了解不多，因此整理了一些知识信息，供学习参考。
 

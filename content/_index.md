@@ -11,8 +11,7 @@ toc: false
 ## GESP
 
 {{< cards >}}
-{{< card link="gesp/gesp-config-g-/" title="基础准备" subtitle="Dev-C++ / MinGW 环境与入门" icon="book-open" >}}
-{{< card link="gesp/gesp-resource-summary/" title="GESP 学习资源汇总" subtitle="1~8级考纲、真题与题单总览" icon="bookmark" >}}
+{{< card link="gesp/guide/" title="备考指南与入门" subtitle="环境搭建、最新考纲解读与 1~8 级学习资源汇总" icon="bookmark" >}}
 {{< card link="gesp/1" title="一级" subtitle="变量、分支与循环基础语法" icon="book-open" >}}
 {{< card link="gesp/2" title="二级" subtitle="多层循环、ASCII 与数学函数" icon="book-open" >}}
 {{< card link="gesp/3" title="三级" subtitle="进制转换、一维数组与位运算" icon="book-open" >}}
@@ -21,24 +20,18 @@ toc: false
 {{< card link="gesp/6" title="六级" subtitle="树与图基础、搜索与基础 DP" icon="book-open" >}}
 {{< card link="gesp/7" title="七级" subtitle="最短路、哈希表与进阶 DP" icon="book-open" >}}
 {{< card link="gesp/8" title="八级" subtitle="排列组合、倍增与树上算法" icon="book-open" >}}
-{{< card link="gesp/arsenal" title="编程必备武器库" subtitle="STL 容器、常用模板与调试技巧" icon="code" >}}
-{{< card link="gesp/secrets" title="考纲考点揭秘" subtitle="出题规律、避坑指南与冲刺汇总" icon="sparkles" >}}
+{{< card link="gesp/arsenal" title="编程必备武器库" subtitle="STL 容器、常用模板与标准库工具" icon="code" >}}
 {{< /cards >}}
 
-## CSP
+## 竞赛真题（CSP / NOIP）
 
 {{< cards >}}
-{{< card link="csp/xl" title="CSP-XL" subtitle="CSP 入门衔接与基础专题训练" icon="book-open" >}}
+{{< card link="csp/xl" title="CSP-X（小学组）" subtitle="CSP 小学组入门衔接与历年真题训练" icon="book-open" >}}
 {{< card link="csp/j" title="CSP-J" subtitle="普及组初赛与复赛历年真题精讲" icon="book-open" >}}
-{{< /cards >}}
-
-## NOI相关
-
-{{< cards >}}
 {{< card link="noirelated/noip/" title="NOIP" subtitle="NOIP 历年经典真题复盘与代码详解" icon="book-open" >}}
 {{< /cards >}}
 
-## 信奥科普相关
+## 信奥科普
 
 {{< cards >}}
 {{< card link="cs/history/" title="01.计算机历史" subtitle="计算机发展史与硬件底层启蒙" icon="book-open" >}}

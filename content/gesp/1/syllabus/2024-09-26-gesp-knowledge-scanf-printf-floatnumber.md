@@ -13,9 +13,11 @@ categories:
 - 一级
 slug: gesp-knowledge-scanf-printf-floatnumber
 type: docs
-weight: 1
+weight: 11
 image: /images/post/gesp/gesp-1.png
 canonical: "https://www.coderli.com/gesp-knowledge-scanf-printf-floatnumber/"
+aliases:
+  - "/gesp/1/knowledge/gesp-knowledge-scanf-printf-floatnumber/"
 ---
 最近做基础练习时频繁使用到`scanf`和`printf`函数。在对`double`类型变量进行输入输出时发现，`scanf`标准为 ***%lf*** 而`printf`标准为 ***%f*** ，并且`printf`实际使用 ***%lf*** 和 ***%f*** ，效果似乎一样，遂想弄清一二。
 

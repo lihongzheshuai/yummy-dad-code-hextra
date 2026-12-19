@@ -13,11 +13,12 @@ categories:
 - 考纲解密
 slug: gesp-secrets-1-level-1
 type: docs
-weight: 11
+weight: -1
 math: true
 canonical: "https://www.coderli.com/gesp-secrets-1-level-1/"
+aliases:
+  - "/gesp/secrets/gesp-secrets-1-level-1/"
 ---
-
 备战GESP（CCF编程能力等级认证）考试时，许多同学和家长常常感到焦虑：知识点繁多，不知从何下手；刷了很多题，却总感觉抓不住重点。这篇文章的目的，就是为了打消这种疑虑。
 
 我在带孩子备考过程中，也自己刷了相关真题，发现其实很多考题逻辑有很多相似之处。通过分析从2023年3月到2025年12月的12套GESP C++一级真题，我提取总结了如下备考的核心逻辑，供大家参考。

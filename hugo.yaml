@@ -38,99 +38,93 @@ menu:
     - name: GESP
       pageRef: /gesp
       weight: 1
+    - name: 备考指南与入门
+      pageRef: /gesp/guide
+      weight: 1
+      parent: GESP
     - name: 1级
       pageRef: /gesp/1
-      weight: 1
+      weight: 2
       parent: GESP
     - name: 2级
       pageRef: /gesp/2
-      weight: 2
+      weight: 3
       parent: GESP
     - name: 3级
       pageRef: /gesp/3
-      weight: 3
+      weight: 4
       parent: GESP
     - name: 4级
       pageRef: /gesp/4
-      weight: 4
+      weight: 5
       parent: GESP
     - name: 5级
       pageRef: /gesp/5
-      weight: 5
+      weight: 6
       parent: GESP
     - name: 6级
       pageRef: /gesp/6
-      weight: 6
+      weight: 7
       parent: GESP
     - name: 7级
       pageRef: /gesp/7
-      weight: 7
+      weight: 8
       parent: GESP
     - name: 8级
       pageRef: /gesp/8
-      weight: 8
+      weight: 9
       parent: GESP
     - name: 编程必备武器库
       pageRef: /gesp/arsenal
-      weight: 9
-      parent: GESP
-    - name: 考纲考点揭秘
-      pageRef: /gesp/secrets
       weight: 10
       parent: GESP
-    - name: CSP
+    - name: 竞赛真题
       pageRef: /csp
-      weight: 11
-    - name: CSP-XL
+      weight: 20
+    - name: CSP-X（小学组）
       pageRef: /csp/xl
-      weight: 12
-      parent: CSP
+      weight: 21
+      parent: 竞赛真题
     - name: CSP-J
       pageRef: /csp/j
-      weight: 13
-      parent: CSP
-    - name: NOI相关
-      pageRef: /noirelated
-      weight: 200
+      weight: 22
+      parent: 竞赛真题
     - name: NOIP
       pageRef: /noirelated/noip
-      weight: 201
-      parent: NOI相关
+      weight: 23
+      parent: 竞赛真题
     - name: 信奥科普
       pageRef: /cs
-      weight: 300
+      weight: 30
     - name: 计算机历史
       pageRef: /cs/history
-      weight: 301
+      weight: 31
       parent: 信奥科普
     - name: C++的奇妙之旅
       pageRef: /cs/cpp
-      weight: 302
-      parent: 信奥科普      
+      weight: 32
+      parent: 信奥科普
     - name: 算法工具
       pageRef: /tools
-      weight: 498
+      weight: 40
     - name: OI闯关 ↗
       url: "https://oi.coderli.com/"
-      weight: 499
+      weight: 50
     - name: Blog ↗
       url: "https://www.coderli.com/"
-      weight: 500
+      weight: 51
     - name: 投资 ↗
       url: "https://invest.coderli.com/"
-      weight: 501
+      weight: 52
     - name: About
       pageRef: /about
-      weight: 502
-    - name: Tags  
-      pageRef: /tags
-      weight: 503
+      weight: 60
     - name: Search
-      weight: 504
+      weight: 70
       params:
         type: search
     - name: GitHub
-      weight: 505
+      weight: 80
       url: "https://github.com/lihongzheshuai/yummy-code"
       params:
         icon: github
@@ -181,7 +175,6 @@ params:
 permalinks:
   page:
     gesp: /:sections/:slug/
-    invest: /:sections/:slug/
 
 
 enableGitInfo: true

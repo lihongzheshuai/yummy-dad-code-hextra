@@ -12,12 +12,12 @@ categories:
 - 汇总
 slug: gesp-resource-summary
 type: docs
-weight: -1
+weight: 4
 math: true
 canonical: "https://www.coderli.com/gesp-resource-summary/"
+aliases:
+  - "/gesp/gesp-resource-summary/"
 ---
-
-
 本置顶将汇总本站发布的GESP认证考试相关资源，并进行了分类整理，不定期更新。
 
 > GESP资源专项站，Wiki式阅读，专项学习更友好: [**_GESP资源专项站_**](https://wiki.coderli.com/)

@@ -13,11 +13,12 @@ categories:
 - 考纲解密
 slug: gesp-secrets-2-level-2
 type: docs
-weight: 12
+weight: -1
 math: true
 canonical: "https://www.coderli.com/gesp-secrets-2-level-2/"
+aliases:
+  - "/gesp/secrets/gesp-secrets-2-level-2/"
 ---
-
 ## 一、 核心考点分布统计与分析
 
 根据**GESP C++二级考试大纲** 对**2023年3月至2025年12月**（注：包含提供的模拟/未来时间视角的真题）的真题试卷进行统计分析，考点大致分布情况如下：

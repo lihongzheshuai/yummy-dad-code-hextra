@@ -11,6 +11,7 @@
 ## 核心导航与互动工具 (Core Hubs & Interactive Tools)
 
 - [OneCoder 信奥 Wiki 首页](https://wiki.coderli.com/): GESP 1～8 级、CSP-J/S、NOIP 体系化目录总览
+- [家长陪考与备考攻略](https://wiki.coderli.com/parents/): 专为家长与考前冲刺整理的 GESP 报名跳级规则、考场避坑清单、15分钟陪考法与亲子科普
 - [GESP / CSP-J 免费算法可视化工具箱（6大交互神器）](https://wiki.coderli.com/tools/): 免登录在线演示进制与原反补码、C++ 位运算、ASCII 字符运算、六大排序与二分动画、迷宫 BFS/DFS 最短路、时间复杂度与数组内存防坑
 - [GESP 1级考纲与题库](https://wiki.coderli.com/gesp/1/): 顺序/分支/循环、基础运算与模拟入门
 - [GESP 2级考纲与题库](https://wiki.coderli.com/gesp/2/): 多层循环、数位拆解、ASCII 与基础编码

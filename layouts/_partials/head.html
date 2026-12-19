@@ -30,6 +30,8 @@
     {{- else -}}
       {{- if and (hasPrefix $rel "/csp/j/") (not (strings.Contains (upper $seoTitle) "CSP")) -}}
         {{- $suffix = " | CSP-J真题解析" -}}
+      {{- else if and (hasPrefix $rel "/parents/") (not (strings.Contains (upper $seoTitle) "GESP")) -}}
+        {{- $suffix = " | GESP家长备考指南" -}}
       {{- else if and (hasPrefix $rel "/noirelated/noip/") (not (strings.Contains (upper $seoTitle) "NOIP")) -}}
         {{- $suffix = " | NOIP真题解析" -}}
       {{- end -}}

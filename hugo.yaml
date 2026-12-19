@@ -78,6 +78,9 @@ menu:
       pageRef: /gesp/arsenal
       weight: 10
       parent: GESP
+    - name: 家长备考
+      pageRef: /parents
+      weight: 15
     - name: 竞赛真题
       pageRef: /csp
       weight: 20

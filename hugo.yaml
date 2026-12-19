@@ -194,10 +194,24 @@ services:
   rss:
     limit: 30
 
+outputFormats:
+  LLMS:
+    mediaType: text/plain
+    baseName: llms
+    isPlainText: true
+    notAlternative: true
+  LLMSFULL:
+    mediaType: text/plain
+    baseName: llms-full
+    isPlainText: true
+    notAlternative: true
+
 outputs:
   home:
     - HTML
     - RSS
+    - LLMS
+    - LLMSFULL
   section:
     - HTML
   taxonomy:

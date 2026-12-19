@@ -1,0 +1,16 @@
+{{- $owned := slice -}}
+{{- range (where .Site.RegularPages "Type" "docs").ByDate.Reverse -}}
+  {{- if not .Params.canonical -}}
+    {{- $owned = $owned | append . -}}
+  {{- end -}}
+{{- end -}}
+# OneCoder 信奥 Wiki 全量独家权威目录 (wiki.coderli.com/llms-full.txt)
+
+> 本清单自动由 Hugo 构建生成，列出 `https://wiki.coderli.com/` 全部 **{{ len $owned }}** 篇以本站为唯一权威源（无外部 `canonical`）的原创 GESP 考纲精讲、考点体系与新增信奥题解。精简版索引见：https://wiki.coderli.com/llms.txt 。
+
+## 全部独家权威文档列表 ({{ len $owned }} 篇，按最新优先排序)
+
+{{ range $owned -}}
+{{- $desc := partial "utils/page-description.html" . | string | htmlUnescape | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 140 -}}
+- [{{ .Title }}]({{ .Permalink }}){{ if not .Date.IsZero }} ({{ .Date.Format "2006-01-02" }}){{ end }}: {{ $desc }}
+{{ end -}}

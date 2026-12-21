@@ -11,7 +11,6 @@
 ## 核心导航与互动工具 (Core Hubs & Interactive Tools)
 
 - [OneCoder 信奥 Wiki 首页](https://wiki.coderli.com/): GESP 1～8 级、CSP-J/S、NOIP 体系化目录总览
-- [家长陪考与备考攻略](https://wiki.coderli.com/parents/): 专为家长与考前冲刺整理的 GESP 报名跳级规则、考场避坑清单、15分钟陪考法与亲子科普
 - [GESP / CSP-J 免费算法可视化工具箱（6大交互神器）](https://wiki.coderli.com/tools/): 免登录在线演示进制与原反补码、C++ 位运算、ASCII 字符运算、六大排序与二分动画、迷宫 BFS/DFS 最短路、时间复杂度与数组内存防坑
 - [GESP 1级考纲与题库](https://wiki.coderli.com/gesp/1/): 顺序/分支/循环、基础运算与模拟入门
 - [GESP 2级考纲与题库](https://wiki.coderli.com/gesp/2/): 多层循环、数位拆解、ASCII 与基础编码
@@ -28,8 +27,8 @@
 
 ## 关联生态站点 (Related OneCoder Ecosystem)
 
-- [OneCoder 主站技术博客](https://www.coderli.com/): 后端架构（Java/Spring/SQL/达梦/AI 工程）+ GESP 家长陪考/考情/避坑长文（[llms.txt](https://www.coderli.com/llms.txt)）
-- [代码除虫常青答案库](https://www.coderli.com/gesp-debug-answers/): GESP 易错 C++ 短代码高频坑点逐期解析与避坑清单
+- [OneCoder 主站技术博客](https://www.coderli.com/): 后端架构（Java/Spring/SQL/达梦/AI 工程，[llms.txt](https://www.coderli.com/llms.txt)）
+- [代码除虫常青答案库](https://oi.coderli.com/debug-answers/): GESP 易错 C++ 短代码高频坑点逐期解析与避坑清单
 - [OI-Game 免费信奥闯关平台](https://oi.coderli.com/): GESP 1～8 级 240 关在线训练、考纲心法与全真模考
 
 ## 最新独家原创考点精讲与题解 (Latest 60 Wiki-Authoritative Pages)

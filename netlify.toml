@@ -4,3 +4,12 @@ command = "hugo --gc --minify --buildFuture -b ${URL}"
 
 [build.environment]
 HUGO_VERSION = "0.147.9"
+
+[functions]
+directory = "netlify/functions"
+
+[[redirects]]
+from = "/api/views/*"
+to = "/.netlify/functions/views?slug=:splat"
+status = 200
+force = true

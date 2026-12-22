@@ -1052,6 +1052,98 @@
     }
   }
 
+  /* ===================== LIVE VISIT & TOOL USAGE STATS ===================== */
+  const USAGE_KEYS = ["radix", "bit", "ascii", "algo", "complexity", "maze"];
+  const usageState = {
+    visits: null,
+    total: null,
+    tools: {},
+    lastTrackAt: {},
+    ready: false,
+  };
+
+  function fmtNum(n) {
+    if (typeof n !== "number" || !Number.isFinite(n)) return "—";
+    return n.toLocaleString("zh-CN");
+  }
+
+  async function apiViewCount(slug, method) {
+    try {
+      const res = await fetch(`/api/views/${encodeURIComponent(slug)}`, {
+        method: method || "GET",
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (data && typeof data.views === "number") return data.views;
+      return null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function renderUsageUI() {
+    const hasVisits = typeof usageState.visits === "number";
+    const hasTotal = typeof usageState.total === "number";
+    const anyTool = USAGE_KEYS.some((k) => typeof usageState.tools[k] === "number");
+    if (!hasVisits && !hasTotal && !anyTool) return;
+
+    const hero = $("wt-usage-hero");
+    if (hero) hero.hidden = false;
+    const card = $("wt-usage-card");
+    if (card) card.hidden = false;
+
+    const visitsVal = hasVisits ? fmtNum(usageState.visits) : "—";
+    const sumTools = USAGE_KEYS.reduce((acc, k) => acc + (typeof usageState.tools[k] === "number" ? usageState.tools[k] : 0), 0);
+    const totalNum = hasTotal ? Math.max(usageState.total, sumTools) : sumTools;
+    const totalVal = fmtNum(totalNum);
+
+    if ($("wt-usage-visits")) $("wt-usage-visits").textContent = visitsVal;
+    if ($("wt-usage-total")) $("wt-usage-total").textContent = totalVal;
+    if ($("wt-side-visits")) $("wt-side-visits").textContent = visitsVal;
+    if ($("wt-side-total")) $("wt-side-total").textContent = totalVal;
+
+    const maxTool = Math.max(1, ...USAGE_KEYS.map((k) => usageState.tools[k] || 0));
+    USAGE_KEYS.forEach((k) => {
+      const v = usageState.tools[k];
+      const lbl = $(`wt-us-${k}`);
+      const bar = $(`wt-ub-${k}`);
+      if (lbl) lbl.textContent = typeof v === "number" ? `${fmtNum(v)} 次` : "0 次";
+      if (bar) bar.style.width = `${typeof v === "number" && v > 0 ? Math.max(8, Math.round((v / maxTool) * 100)) : 0}%`;
+    });
+  }
+
+  async function initUsageStats() {
+    const [visits, total, ...toolCounts] = await Promise.all([
+      apiViewCount("wiki-tools-visits", "POST"),
+      apiViewCount("wiki-tools-uses-total", "GET"),
+      ...USAGE_KEYS.map((k) => apiViewCount(`wiki-tools-use-${k}`, "GET")),
+    ]);
+    usageState.visits = visits;
+    usageState.total = total;
+    USAGE_KEYS.forEach((k, i) => {
+      usageState.tools[k] = toolCounts[i];
+    });
+    usageState.ready = true;
+    renderUsageUI();
+  }
+
+  async function trackToolUse(toolKey) {
+    if (!USAGE_KEYS.includes(toolKey)) return;
+    const now = Date.now();
+    if (usageState.lastTrackAt[toolKey] && now - usageState.lastTrackAt[toolKey] < 30000) return;
+    usageState.lastTrackAt[toolKey] = now;
+
+    const [tVal, totalVal] = await Promise.all([
+      apiViewCount(`wiki-tools-use-${toolKey}`, "POST"),
+      apiViewCount("wiki-tools-uses-total", "POST"),
+    ]);
+    if (typeof tVal === "number") usageState.tools[toolKey] = tVal;
+    if (typeof totalVal === "number") usageState.total = totalVal;
+    renderUsageUI();
+  }
+
   /* ===================== WIRE EVENTS & BOOT ===================== */
   function boot() {
     document.querySelectorAll(".wt-tab").forEach((b) => {
@@ -1059,6 +1151,21 @@
         stopAlgoPlay();
         stopMazePlay();
         switchTab(b.dataset.wtTab);
+        trackToolUse(b.dataset.wtTab);
+      });
+    });
+
+    document.querySelectorAll(".wt-usage-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.usageTool;
+        if (!key) return;
+        applyLevelFilter("all");
+        stopAlgoPlay();
+        stopMazePlay();
+        switchTab(key);
+        trackToolUse(key);
+        const panel = $(`wt-panel-${key}`);
+        if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
 
@@ -1068,8 +1175,8 @@
 
     // Tool 1 events
     ["rx-input", "rx-base", "rx-bits"].forEach((id) => {
-      $(id).addEventListener("input", renderRadix);
-      $(id).addEventListener("change", renderRadix);
+      $(id).addEventListener("input", () => { renderRadix(); trackToolUse("radix"); });
+      $(id).addEventListener("change", () => { renderRadix(); trackToolUse("radix"); });
     });
     document.querySelectorAll("[data-rx-demo]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1077,13 +1184,14 @@
         $("rx-input").value = v;
         $("rx-base").value = b;
         renderRadix();
+        trackToolUse("radix");
       });
     });
 
     // Tool 2 events
     ["bt-a", "bt-b", "bt-op", "bt-bits"].forEach((id) => {
-      $(id).addEventListener("input", renderBitwise);
-      $(id).addEventListener("change", renderBitwise);
+      $(id).addEventListener("input", () => { renderBitwise(); trackToolUse("bit"); });
+      $(id).addEventListener("change", () => { renderBitwise(); trackToolUse("bit"); });
     });
     document.querySelectorAll("[data-bt-demo]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1092,18 +1200,20 @@
         $("bt-op").value = op;
         $("bt-b").value = b;
         renderBitwise();
+        trackToolUse("bit");
       });
     });
 
     // Tool 3 (ASCII) events
     ["as-input", "as-shift"].forEach((id) => {
-      $(id).addEventListener("input", renderAscii);
-      $(id).addEventListener("change", renderAscii);
+      $(id).addEventListener("input", () => { renderAscii(); trackToolUse("ascii"); });
+      $(id).addEventListener("change", () => { renderAscii(); trackToolUse("ascii"); });
     });
     document.querySelectorAll("[data-as-demo]").forEach((btn) => {
       btn.addEventListener("click", () => {
         $("as-input").value = btn.dataset.asDemo;
         renderAscii();
+        trackToolUse("ascii");
       });
     });
 
@@ -1112,22 +1222,26 @@
       stopAlgoPlay();
       $("al-target-wrap").hidden = $("al-algo").value !== "bsearch";
       buildAlgoFrames();
+      trackToolUse("algo");
     });
     $("al-arr").addEventListener("change", () => {
       stopAlgoPlay();
       buildAlgoFrames();
+      trackToolUse("algo");
     });
     $("al-target").addEventListener("change", () => {
       stopAlgoPlay();
       buildAlgoFrames();
+      trackToolUse("algo");
     });
-    $("al-play").addEventListener("click", toggleAlgoPlay);
+    $("al-play").addEventListener("click", () => { toggleAlgoPlay(); trackToolUse("algo"); });
     $("al-prev").addEventListener("click", () => {
       stopAlgoPlay();
       if (algoPos > 0) {
         algoPos--;
         renderAlgoFrame();
       }
+      trackToolUse("algo");
     });
     $("al-next").addEventListener("click", () => {
       stopAlgoPlay();
@@ -1135,6 +1249,7 @@
         algoPos++;
         renderAlgoFrame();
       }
+      trackToolUse("algo");
     });
     $("al-reset").addEventListener("click", () => {
       stopAlgoPlay();
@@ -1147,6 +1262,7 @@
       $("al-arr").value = arr.join(", ");
       $("al-target").value = arr[Math.floor(arr.length / 2)];
       buildAlgoFrames();
+      trackToolUse("algo");
     });
     $("al-speed").addEventListener("input", () => {
       if (algoTimer) {
@@ -1157,37 +1273,41 @@
 
     // Tool 5 (Complexity & Memory) events
     ["cx-n", "cx-tl"].forEach((id) => {
-      $(id).addEventListener("input", renderComplexity);
-      $(id).addEventListener("change", renderComplexity);
+      $(id).addEventListener("input", () => { renderComplexity(); trackToolUse("complexity"); });
+      $(id).addEventListener("change", () => { renderComplexity(); trackToolUse("complexity"); });
     });
     document.querySelectorAll("[data-cx-n]").forEach((btn) => {
       btn.addEventListener("click", () => {
         $("cx-n").value = btn.dataset.cxN;
         renderComplexity();
+        trackToolUse("complexity");
       });
     });
     ["mem-type", "mem-d1", "mem-d2"].forEach((id) => {
-      $(id).addEventListener("input", renderMemory);
-      $(id).addEventListener("change", renderMemory);
+      $(id).addEventListener("input", () => { renderMemory(); trackToolUse("complexity"); });
+      $(id).addEventListener("change", () => { renderMemory(); trackToolUse("complexity"); });
     });
 
     // Tool 6 (Maze BFS vs DFS) events
     $("mz-algo").addEventListener("change", () => {
       stopMazePlay();
       buildMazeFrames();
+      trackToolUse("maze");
     });
     $("mz-preset").addEventListener("change", () => {
       stopMazePlay();
       mzWalls = new Set(MZ_PRESETS[$("mz-preset").value] || []);
       buildMazeFrames();
+      trackToolUse("maze");
     });
-    $("mz-play").addEventListener("click", toggleMazePlay);
+    $("mz-play").addEventListener("click", () => { toggleMazePlay(); trackToolUse("maze"); });
     $("mz-prev").addEventListener("click", () => {
       stopMazePlay();
       if (mzPos > 0) {
         mzPos--;
         renderMazeFrame();
       }
+      trackToolUse("maze");
     });
     $("mz-next").addEventListener("click", () => {
       stopMazePlay();
@@ -1195,11 +1315,13 @@
         mzPos++;
         renderMazeFrame();
       }
+      trackToolUse("maze");
     });
     $("mz-jump-end").addEventListener("click", () => {
       stopMazePlay();
       mzPos = mzFrames.length - 1;
       renderMazeFrame();
+      trackToolUse("maze");
     });
     $("mz-reset").addEventListener("click", () => {
       stopMazePlay();
@@ -1227,6 +1349,9 @@
     if (["radix", "bit", "ascii", "algo", "complexity", "maze"].includes(tab)) {
       switchTab(tab, true);
     }
+
+    // Fetch live visit & per-tool usage counts
+    initUsageStats();
   }
 
   if (document.readyState === "loading") {

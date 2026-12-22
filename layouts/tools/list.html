@@ -13,7 +13,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="{{ "css/wiki-tools.css" | relURL }}?v=20261222v5">
+<link rel="stylesheet" href="{{ "css/wiki-tools.css" | relURL }}?v=20261222v6">
 
 <div class="wt-shell">
   <div class="hextra-sidebar-container" hidden></div>
@@ -21,21 +21,54 @@
     <main class="wt-main">
       <!-- Hero + Scalable Level Filter + Grouped Tool Picker -->
       <section class="wt-hero">
-        <div class="wt-hero-top">
-          <div>
-            <span class="wt-kicker">100% 免费 · 免登录 · GESP 1~8级 / CSP-J 配套交互实验室</span>
-            <h1 class="wt-h1">信奥算法与计算机基础可视化工具箱</h1>
-            <p class="wt-sub">按「知识模块 + GESP 级别」清晰归类，把进制补码、ASCII、位运算、排序二分、迷宫搜索与复杂度变成看得见、能单步调试的动态演示。</p>
-          </div>
-          <div class="wt-hero-stats wt-mono" id="wt-usage-hero" hidden>
-            <div class="wt-hero-stats-lbl"><span class="wt-live-dot" aria-hidden="true"></span>实时访问统计</div>
-            <div class="wt-hero-stats-row">
-              <span>访问 <strong id="wt-usage-visits">—</strong> 次</span>
-              <span class="wt-stats-sep">·</span>
-              <span>交互 <strong id="wt-usage-total">—</strong> 次</span>
+        <div class="wt-hero-eyebrow">
+          <span class="wt-kicker">100% 免费 · 免登录 · GESP 1~8级 / CSP-J 配套交互实验室</span>
+          <details class="wt-usage-inline wt-mono" id="wt-usage-hero" hidden>
+            <summary class="wt-usage-trigger" title="点击展开 6 大工具实时使用明细">
+              <span class="wt-live-dot" aria-hidden="true"></span>
+              <span>访问 <strong id="wt-usage-visits">—</strong></span>
+              <span class="wt-stats-sep" id="wt-usage-total-sep">·</span>
+              <span id="wt-usage-total-wrap">演示 <strong id="wt-usage-total">—</strong></span>
+              <svg class="wt-caret" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <div class="wt-usage-popover">
+              <div class="wt-usage-pop-head">
+                <span>各工具累计交互</span>
+                <span class="wt-usage-sub">实时</span>
+              </div>
+              <div class="wt-usage-list">
+                <button type="button" class="wt-usage-item" data-usage-tool="radix">
+                  <span class="wt-usage-item-lbl">🔢 进制 &amp; 原反补码</span>
+                  <strong class="wt-mono" id="wt-us-radix">0</strong>
+                </button>
+                <button type="button" class="wt-usage-item" data-usage-tool="bit">
+                  <span class="wt-usage-item-lbl">⚡ 位运算演示</span>
+                  <strong class="wt-mono" id="wt-us-bit">0</strong>
+                </button>
+                <button type="button" class="wt-usage-item" data-usage-tool="ascii">
+                  <span class="wt-usage-item-lbl">📝 ASCII &amp; 字符运算</span>
+                  <strong class="wt-mono" id="wt-us-ascii">0</strong>
+                </button>
+                <button type="button" class="wt-usage-item" data-usage-tool="algo">
+                  <span class="wt-usage-item-lbl">🎬 排序 &amp; 二分动画</span>
+                  <strong class="wt-mono" id="wt-us-algo">0</strong>
+                </button>
+                <button type="button" class="wt-usage-item" data-usage-tool="complexity">
+                  <span class="wt-usage-item-lbl">⏱️ 复杂度 &amp; 内存防坑</span>
+                  <strong class="wt-mono" id="wt-us-complexity">0</strong>
+                </button>
+                <button type="button" class="wt-usage-item" data-usage-tool="maze">
+                  <span class="wt-usage-item-lbl">🗺️ 迷宫 BFS/DFS</span>
+                  <strong class="wt-mono" id="wt-us-maze">0</strong>
+                </button>
+              </div>
             </div>
-          </div>
+          </details>
         </div>
+        <h1 class="wt-h1">信奥算法与计算机基础可视化工具箱</h1>
+        <p class="wt-sub">按「知识模块 + GESP 级别」清晰归类，把进制补码、ASCII、位运算、排序二分、迷宫搜索与复杂度变成看得见、能单步调试的动态演示。</p>
 
         <!-- Level Filter Bar -->
         <div class="wt-filter-row" role="group" aria-label="按 GESP 级别筛选工具">
@@ -491,49 +524,6 @@
     <!-- Right Sticky Sidebar -->
     <aside class="wt-side">
       <div class="wt-side-sticky">
-        <div class="wt-side-card" id="wt-usage-card" style="margin-bottom: 14px;" hidden>
-          <div class="wt-side-title-row">
-            <span class="wt-side-title" style="margin:0;">🔥 工具访问与使用统计</span>
-            <span class="wt-mono wt-usage-sub">实时</span>
-          </div>
-          <div class="wt-usage-summary wt-mono">
-            <div class="wt-usage-kpi">
-              <span>页面访问</span>
-              <strong id="wt-side-visits">—</strong>
-            </div>
-            <div class="wt-usage-kpi">
-              <span>累计演示</span>
-              <strong id="wt-side-total">—</strong>
-            </div>
-          </div>
-          <div class="wt-usage-list">
-            <button type="button" class="wt-usage-item" data-usage-tool="radix">
-              <div class="wt-usage-item-top"><span>🔢 进制 &amp; 原反补码</span><strong class="wt-mono" id="wt-us-radix">—</strong></div>
-              <div class="wt-usage-bar-track"><div class="wt-usage-bar-fill" id="wt-ub-radix" style="width:0%"></div></div>
-            </button>
-            <button type="button" class="wt-usage-item" data-usage-tool="bit">
-              <div class="wt-usage-item-top"><span>⚡ 位运算演示</span><strong class="wt-mono" id="wt-us-bit">—</strong></div>
-              <div class="wt-usage-bar-track"><div class="wt-usage-bar-fill" id="wt-ub-bit" style="width:0%"></div></div>
-            </button>
-            <button type="button" class="wt-usage-item" data-usage-tool="ascii">
-              <div class="wt-usage-item-top"><span>📝 ASCII &amp; 字符运算</span><strong class="wt-mono" id="wt-us-ascii">—</strong></div>
-              <div class="wt-usage-bar-track"><div class="wt-usage-bar-fill" id="wt-ub-ascii" style="width:0%"></div></div>
-            </button>
-            <button type="button" class="wt-usage-item" data-usage-tool="algo">
-              <div class="wt-usage-item-top"><span>🎬 排序 &amp; 二分动画</span><strong class="wt-mono" id="wt-us-algo">—</strong></div>
-              <div class="wt-usage-bar-track"><div class="wt-usage-bar-fill" id="wt-ub-algo" style="width:0%"></div></div>
-            </button>
-            <button type="button" class="wt-usage-item" data-usage-tool="complexity">
-              <div class="wt-usage-item-top"><span>⏱️ 复杂度 &amp; 内存防坑</span><strong class="wt-mono" id="wt-us-complexity">—</strong></div>
-              <div class="wt-usage-bar-track"><div class="wt-usage-bar-fill" id="wt-ub-complexity" style="width:0%"></div></div>
-            </button>
-            <button type="button" class="wt-usage-item" data-usage-tool="maze">
-              <div class="wt-usage-item-top"><span>🗺️ 迷宫 BFS/DFS</span><strong class="wt-mono" id="wt-us-maze">—</strong></div>
-              <div class="wt-usage-bar-track"><div class="wt-usage-bar-fill" id="wt-ub-maze" style="width:0%"></div></div>
-            </button>
-          </div>
-        </div>
-
         <div class="wt-side-card">
           <div class="wt-side-title">配套备考直达</div>
           <div class="wt-side-links">
@@ -572,5 +562,5 @@
   </div>
 </div>
 
-<script src="{{ "js/wiki-tools.js" | relURL }}?v=20261222v5" defer></script>
+<script src="{{ "js/wiki-tools.js" | relURL }}?v=20261222v6" defer></script>
 {{ end }}

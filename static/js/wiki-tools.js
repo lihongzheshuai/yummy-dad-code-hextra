@@ -1091,26 +1091,22 @@
 
     const hero = $("wt-usage-hero");
     if (hero) hero.hidden = false;
-    const card = $("wt-usage-card");
-    if (card) card.hidden = false;
 
     const visitsVal = hasVisits ? fmtNum(usageState.visits) : "—";
     const sumTools = USAGE_KEYS.reduce((acc, k) => acc + (typeof usageState.tools[k] === "number" ? usageState.tools[k] : 0), 0);
     const totalNum = hasTotal ? Math.max(usageState.total, sumTools) : sumTools;
-    const totalVal = fmtNum(totalNum);
 
     if ($("wt-usage-visits")) $("wt-usage-visits").textContent = visitsVal;
-    if ($("wt-usage-total")) $("wt-usage-total").textContent = totalVal;
-    if ($("wt-side-visits")) $("wt-side-visits").textContent = visitsVal;
-    if ($("wt-side-total")) $("wt-side-total").textContent = totalVal;
+    // Keep eyebrow minimal: hide '演示 0' until at least 1 interaction exists
+    const showTotal = totalNum > 0;
+    if ($("wt-usage-total-sep")) $("wt-usage-total-sep").hidden = !showTotal;
+    if ($("wt-usage-total-wrap")) $("wt-usage-total-wrap").hidden = !showTotal;
+    if ($("wt-usage-total")) $("wt-usage-total").textContent = fmtNum(totalNum);
 
-    const maxTool = Math.max(1, ...USAGE_KEYS.map((k) => usageState.tools[k] || 0));
     USAGE_KEYS.forEach((k) => {
       const v = usageState.tools[k];
       const lbl = $(`wt-us-${k}`);
-      const bar = $(`wt-ub-${k}`);
       if (lbl) lbl.textContent = typeof v === "number" ? `${fmtNum(v)} 次` : "0 次";
-      if (bar) bar.style.width = `${typeof v === "number" && v > 0 ? Math.max(8, Math.round((v / maxTool) * 100)) : 0}%`;
     });
   }
 
@@ -1159,6 +1155,8 @@
       btn.addEventListener("click", () => {
         const key = btn.dataset.usageTool;
         if (!key) return;
+        const det = $("wt-usage-hero");
+        if (det) det.removeAttribute("open");
         applyLevelFilter("all");
         stopAlgoPlay();
         stopMazePlay();
@@ -1167,6 +1165,14 @@
         const panel = $(`wt-panel-${key}`);
         if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
       });
+    });
+
+    // Close popover cleanly when clicking outside
+    document.addEventListener("click", (e) => {
+      const det = $("wt-usage-hero");
+      if (det && det.hasAttribute("open") && !det.contains(e.target)) {
+        det.removeAttribute("open");
+      }
     });
 
     document.querySelectorAll(".wt-lvl-pill").forEach((p) => {

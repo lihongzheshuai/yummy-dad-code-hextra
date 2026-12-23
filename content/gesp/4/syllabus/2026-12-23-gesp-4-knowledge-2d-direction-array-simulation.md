@@ -253,5 +253,5 @@ int main() {
 
 理论看懂后，强烈建议趁热打铁完成配套的经典洛谷实战题，把 `dx/dy` 8 方向数组与防越界检查彻底练进肌肉记忆：
 
-- **同考点洛谷经典题解（配套练习）**：[luogu-P2670 [NOIP 2015 普及组] 扫雷游戏](https://wiki.coderli.com/gesp/4/practice/gesp-4-luogu-p2670/)
+- **同考点洛谷经典题解（配套练习）**：[luogu-P2670 [NOIP 2015 普及组] 扫雷游戏](https://wiki.coderli.com/noirelated/noip/2015/noip-2015-luogu-p2670/)
 - **在线闯关巩固**：[OI-Game 信奥闯关平台](https://oi.coderli.com/)

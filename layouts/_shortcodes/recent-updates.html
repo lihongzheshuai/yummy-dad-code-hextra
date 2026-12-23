@@ -23,13 +23,13 @@
 {{- end -}}
 
 {{- if eq $mode "home" -}}
-<section class="wiki-recent-card" aria-label="最近上线文章">
+<section class="wiki-recent-card google-anno-skip" aria-label="最近上线文章">
   <div class="wiki-recent-head">
     <div class="wiki-recent-head-l">
       <span class="wiki-recent-dot" aria-hidden="true"></span>
       <span class="wiki-recent-title">最近上线</span>
       {{- if $latestDate -}}
-      <span class="wiki-recent-meta">更新于 {{ $latestDate }} · 已收录 {{ $totalCount }} 篇</span>
+      <span class="wiki-recent-meta">更新于 {{ $latestDate }} · 共收录 {{ $totalCount }} 篇</span>
       {{- end -}}
     </div>
     <a class="wiki-recent-all" href="{{ "/updates/" | relURL }}">全部更新记录 →</a>
@@ -49,29 +49,29 @@
         {{- $parts := split (strings.TrimSuffix "/" $dir) "/" -}}
         {{- $sub := index $parts 1 -}}
         {{- if in (slice "1" "2" "3" "4" "5" "6" "7" "8") $sub -}}
-          {{- $lvLabel = printf "GESP %s级" $sub -}}
+          {{- $lvLabel = printf "%s级" $sub -}}
         {{- else if eq $sub "guide" -}}
-          {{- $lvLabel = "备考指南" -}}
+          {{- $lvLabel = "指南" -}}
         {{- else if eq $sub "arsenal" -}}
           {{- $lvLabel = "武器库" -}}
         {{- else -}}
           {{- $lvLabel = "GESP" -}}
         {{- end -}}
         {{- if in $dir "/syllabus/" -}}
-          {{- $typeLabel = "考纲精讲" -}}{{- $tone = "blue" -}}
+          {{- $typeLabel = "考纲" -}}{{- $tone = "blue" -}}
         {{- else if in $dir "/practice/" -}}
-          {{- $typeLabel = "练习题解" -}}{{- $tone = "teal" -}}
+          {{- $typeLabel = "题解" -}}{{- $tone = "teal" -}}
         {{- else if in $dir "/codereal/" -}}
-          {{- $typeLabel = "历年真题" -}}{{- $tone = "amber" -}}
+          {{- $typeLabel = "真题" -}}{{- $tone = "amber" -}}
         {{- else if eq $sub "guide" -}}
-          {{- $typeLabel = "指南" -}}{{- $tone = "indigo" -}}
+          {{- $typeLabel = "汇总" -}}{{- $tone = "indigo" -}}
         {{- end -}}
       {{- else if hasPrefix $dir "noirelated/noip/" -}}
-        {{- $lvLabel = "NOIP" -}}{{- $typeLabel = "历年真题" -}}{{- $tone = "amber" -}}
+        {{- $lvLabel = "NOIP" -}}{{- $typeLabel = "真题" -}}{{- $tone = "amber" -}}
       {{- else if hasPrefix $dir "csp/" -}}
         {{- $lvLabel = cond (in $dir "/xl/") "CSP-X" "CSP-J" -}}{{- $typeLabel = "真题" -}}{{- $tone = "amber" -}}
       {{- else if hasPrefix $dir "cs/" -}}
-        {{- $lvLabel = "信奥科普" -}}{{- $typeLabel = "通识" -}}{{- $tone = "indigo" -}}
+        {{- $lvLabel = "科普" -}}{{- $typeLabel = "通识" -}}{{- $tone = "indigo" -}}
       {{- end -}}
 
       <a class="wiki-recent-item" href="{{ .RelPermalink }}">
@@ -84,11 +84,11 @@
   </div>
 </section>
 {{- else -}}
-<div class="wiki-updates-shell" id="wiki-updates-app">
+<div class="wiki-updates-shell google-anno-skip" id="wiki-updates-app">
   <div class="wiki-updates-summary">
     <div>
-      <strong>最新更新日期：{{ $latestDate }}</strong>
-      <span>当前知识库共收录 <strong>{{ $totalCount }}</strong> 篇结构化内容，下方按上线时间倒序展示最近 <strong>{{ len $shown }}</strong> 篇更新。</span>
+      <strong>最新更新：{{ $latestDate }}</strong>
+      <span>全站共 {{ $totalCount }} 篇 · 下方展示最近 {{ len $shown }} 篇</span>
     </div>
     <span class="wiki-updates-count" id="wu-match-count">显示 {{ len $shown }} 篇</span>
   </div>

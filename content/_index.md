@@ -8,7 +8,7 @@ toc: false
 
 聚焦 **CCF GESP 1~8级、CSP-J/S 与 NOIP** 的系统化 C++ 信奥备考知识库，配套 [OI-Game 在线闯关刷题 ↗](https://oi.coderli.com/)。
 
-{{< recent-updates mode="home" limit="8" >}}
+{{< recent-updates mode="home" limit="6" >}}
 
 ## GESP
 

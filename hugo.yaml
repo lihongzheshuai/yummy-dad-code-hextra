@@ -104,6 +104,9 @@ menu:
       pageRef: /cs/cpp
       weight: 32
       parent: 信奥科普
+    - name: 最近更新
+      pageRef: /updates
+      weight: 39
     - name: 算法工具
       pageRef: /tools
       weight: 40

@@ -1,0 +1,212 @@
+{{- $mode := .Get "mode" | default "home" -}}
+{{- $limit := int (.Get "limit" | default (cond (eq $mode "full") 80 8)) -}}
+
+{{- $pages := slice -}}
+{{- range .Site.RegularPages.ByDate.Reverse -}}
+  {{- $rel := .RelPermalink -}}
+  {{- if and (not .Date.IsZero) (ne $rel "/about/") (ne $rel "/updates/") (ne $rel "/tools/") (not (hasPrefix $rel "/tools/")) -}}
+    {{- $pages = $pages | append . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $totalCount := len $pages -}}
+{{- $shown := first $limit $pages -}}
+{{- $latestDate := "" -}}
+{{- $secondDate := "" -}}
+{{- range $pages -}}
+  {{- $d := .Date.Format "2006-01-02" -}}
+  {{- if eq $latestDate "" -}}
+    {{- $latestDate = $d -}}
+  {{- else if and (eq $secondDate "") (ne $d $latestDate) -}}
+    {{- $secondDate = $d -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if eq $mode "home" -}}
+<section class="wiki-recent-card" aria-label="最近上线文章">
+  <div class="wiki-recent-head">
+    <div class="wiki-recent-head-l">
+      <span class="wiki-recent-dot" aria-hidden="true"></span>
+      <span class="wiki-recent-title">最近上线</span>
+      {{- if $latestDate -}}
+      <span class="wiki-recent-meta">更新于 {{ $latestDate }} · 已收录 {{ $totalCount }} 篇</span>
+      {{- end -}}
+    </div>
+    <a class="wiki-recent-all" href="{{ "/updates/" | relURL }}">全部更新记录 →</a>
+  </div>
+  <div class="wiki-recent-grid">
+    {{- range $shown -}}
+      {{- $dir := "" -}}
+      {{- with .File -}}{{- $dir = replace .Dir "\\" "/" -}}{{- end -}}
+      {{- $dateStr := .Date.Format "2006-01-02" -}}
+      {{- $shortDate := .Date.Format "01-02" -}}
+      {{- $isNew := or (eq $dateStr $latestDate) (eq $dateStr $secondDate) -}}
+
+      {{- $lvLabel := "信奥" -}}
+      {{- $typeLabel := "精选" -}}
+      {{- $tone := "slate" -}}
+      {{- if hasPrefix $dir "gesp/" -}}
+        {{- $parts := split (strings.TrimSuffix "/" $dir) "/" -}}
+        {{- $sub := index $parts 1 -}}
+        {{- if in (slice "1" "2" "3" "4" "5" "6" "7" "8") $sub -}}
+          {{- $lvLabel = printf "GESP %s级" $sub -}}
+        {{- else if eq $sub "guide" -}}
+          {{- $lvLabel = "备考指南" -}}
+        {{- else if eq $sub "arsenal" -}}
+          {{- $lvLabel = "武器库" -}}
+        {{- else -}}
+          {{- $lvLabel = "GESP" -}}
+        {{- end -}}
+        {{- if in $dir "/syllabus/" -}}
+          {{- $typeLabel = "考纲精讲" -}}{{- $tone = "blue" -}}
+        {{- else if in $dir "/practice/" -}}
+          {{- $typeLabel = "练习题解" -}}{{- $tone = "teal" -}}
+        {{- else if in $dir "/codereal/" -}}
+          {{- $typeLabel = "历年真题" -}}{{- $tone = "amber" -}}
+        {{- else if eq $sub "guide" -}}
+          {{- $typeLabel = "指南" -}}{{- $tone = "indigo" -}}
+        {{- end -}}
+      {{- else if hasPrefix $dir "noirelated/noip/" -}}
+        {{- $lvLabel = "NOIP" -}}{{- $typeLabel = "历年真题" -}}{{- $tone = "amber" -}}
+      {{- else if hasPrefix $dir "csp/" -}}
+        {{- $lvLabel = cond (in $dir "/xl/") "CSP-X" "CSP-J" -}}{{- $typeLabel = "真题" -}}{{- $tone = "amber" -}}
+      {{- else if hasPrefix $dir "cs/" -}}
+        {{- $lvLabel = "信奥科普" -}}{{- $typeLabel = "通识" -}}{{- $tone = "indigo" -}}
+      {{- end -}}
+
+      <a class="wiki-recent-item" href="{{ .RelPermalink }}">
+        <span class="wiki-recent-date">{{ $shortDate }}</span>
+        <span class="wiki-recent-badge tone-{{ $tone }}">{{ $lvLabel }}·{{ $typeLabel }}</span>
+        <span class="wiki-recent-name">{{ .LinkTitle | default .Title }}</span>
+        {{- if $isNew -}}<span class="wiki-recent-new">NEW</span>{{- end -}}
+      </a>
+    {{- end -}}
+  </div>
+</section>
+{{- else -}}
+<div class="wiki-updates-shell" id="wiki-updates-app">
+  <div class="wiki-updates-summary">
+    <div>
+      <strong>最新更新日期：{{ $latestDate }}</strong>
+      <span>当前知识库共收录 <strong>{{ $totalCount }}</strong> 篇结构化内容，下方按上线时间倒序展示最近 <strong>{{ len $shown }}</strong> 篇更新。</span>
+    </div>
+    <span class="wiki-updates-count" id="wu-match-count">显示 {{ len $shown }} 篇</span>
+  </div>
+
+  <div class="wiki-updates-filters" role="toolbar" aria-label="按类别与级别筛选">
+    <button type="button" class="wu-chip active" data-filter="all">全部</button>
+    <button type="button" class="wu-chip" data-filter="syllabus">考纲精讲</button>
+    <button type="button" class="wu-chip" data-filter="practice">练习题解</button>
+    <button type="button" class="wu-chip" data-filter="real">历年真题</button>
+    <button type="button" class="wu-chip" data-filter="l13">GESP 1~3级</button>
+    <button type="button" class="wu-chip" data-filter="l45">GESP 4~5级</button>
+    <button type="button" class="wu-chip" data-filter="l68">GESP 6~8级</button>
+    <button type="button" class="wu-chip" data-filter="contest">CSP / NOIP</button>
+  </div>
+
+  <div class="wiki-updates-timeline" id="wu-timeline">
+    {{- $curDay := "" -}}
+    {{- range $idx, $p := $shown -}}
+      {{- $day := $p.Date.Format "2006-01-02" -}}
+      {{- $dir := "" -}}
+      {{- with $p.File -}}{{- $dir = replace .Dir "\\" "/" -}}{{- end -}}
+      {{- $lvLabel := "信奥" -}}
+      {{- $typeLabel := "精选" -}}
+      {{- $tone := "slate" -}}
+      {{- $tags := slice "all" -}}
+
+      {{- if hasPrefix $dir "gesp/" -}}
+        {{- $parts := split (strings.TrimSuffix "/" $dir) "/" -}}
+        {{- $sub := index $parts 1 -}}
+        {{- if in (slice "1" "2" "3") $sub -}}
+          {{- $lvLabel = printf "GESP %s级" $sub -}}{{- $tags = $tags | append "l13" -}}
+        {{- else if in (slice "4" "5") $sub -}}
+          {{- $lvLabel = printf "GESP %s级" $sub -}}{{- $tags = $tags | append "l45" -}}
+        {{- else if in (slice "6" "7" "8") $sub -}}
+          {{- $lvLabel = printf "GESP %s级" $sub -}}{{- $tags = $tags | append "l68" -}}
+        {{- else if eq $sub "guide" -}}
+          {{- $lvLabel = "备考指南" -}}
+        {{- else if eq $sub "arsenal" -}}
+          {{- $lvLabel = "武器库" -}}
+        {{- else -}}
+          {{- $lvLabel = "GESP" -}}
+        {{- end -}}
+        {{- if in $dir "/syllabus/" -}}
+          {{- $typeLabel = "考纲精讲" -}}{{- $tone = "blue" -}}{{- $tags = $tags | append "syllabus" -}}
+        {{- else if in $dir "/practice/" -}}
+          {{- $typeLabel = "练习题解" -}}{{- $tone = "teal" -}}{{- $tags = $tags | append "practice" -}}
+        {{- else if in $dir "/codereal/" -}}
+          {{- $typeLabel = "历年真题" -}}{{- $tone = "amber" -}}{{- $tags = $tags | append "real" -}}
+        {{- else if eq $sub "guide" -}}
+          {{- $typeLabel = "指南" -}}{{- $tone = "indigo" -}}
+        {{- end -}}
+      {{- else if hasPrefix $dir "noirelated/noip/" -}}
+        {{- $lvLabel = "NOIP" -}}{{- $typeLabel = "历年真题" -}}{{- $tone = "amber" -}}{{- $tags = $tags | append "real" "contest" -}}
+      {{- else if hasPrefix $dir "csp/" -}}
+        {{- $lvLabel = cond (in $dir "/xl/") "CSP-X" "CSP-J" -}}{{- $typeLabel = "历年真题" -}}{{- $tone = "amber" -}}{{- $tags = $tags | append "real" "contest" -}}
+      {{- else if hasPrefix $dir "cs/" -}}
+        {{- $lvLabel = "信奥科普" -}}{{- $typeLabel = "通识" -}}{{- $tone = "indigo" -}}
+      {{- end -}}
+
+      {{- if ne $day $curDay -}}
+        {{- if ne $curDay "" -}}</div></section>{{- end -}}
+        {{- $curDay = $day -}}
+        <section class="wu-day-group" data-day="{{ $day }}">
+          <div class="wu-day-head">
+            <span class="wu-day-date">{{ $day }}</span>
+            {{- if eq $day $latestDate -}}<span class="wiki-recent-new">最新</span>{{- end -}}
+          </div>
+          <div class="wu-day-list">
+      {{- end -}}
+            <a class="wu-row" href="{{ $p.RelPermalink }}" data-tags="{{ delimit $tags " " }}">
+              <span class="wiki-recent-badge tone-{{ $tone }}">{{ $lvLabel }} · {{ $typeLabel }}</span>
+              <span class="wu-row-body">
+                <span class="wu-row-title">{{ $p.LinkTitle | default $p.Title }}</span>
+                {{- with $p.Description -}}
+                <span class="wu-row-desc">{{ . }}</span>
+                {{- end -}}
+              </span>
+              <span class="wu-row-arrow" aria-hidden="true">→</span>
+            </a>
+    {{- end -}}
+    {{- if ne $curDay "" -}}</div></section>{{- end -}}
+  </div>
+</div>
+
+<script>
+(function () {
+  var app = document.getElementById('wiki-updates-app');
+  if (!app) return;
+  var chips = app.querySelectorAll('.wu-chip');
+  var rows = app.querySelectorAll('.wu-row');
+  var groups = app.querySelectorAll('.wu-day-group');
+  var countEl = document.getElementById('wu-match-count');
+
+  function applyFilter(key) {
+    var visible = 0;
+    rows.forEach(function (row) {
+      var tags = (row.getAttribute('data-tags') || '').split(/\s+/);
+      var show = (key === 'all') || tags.indexOf(key) !== -1;
+      row.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    groups.forEach(function (g) {
+      var anyVis = false;
+      g.querySelectorAll('.wu-row').forEach(function (r) {
+        if (r.style.display !== 'none') anyVis = true;
+      });
+      g.style.display = anyVis ? '' : 'none';
+    });
+    if (countEl) countEl.textContent = '显示 ' + visible + ' 篇';
+  }
+
+  chips.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      chips.forEach(function (c) { c.classList.remove('active'); });
+      btn.classList.add('active');
+      applyFilter(btn.getAttribute('data-filter') || 'all');
+    });
+  });
+})();
+</script>
+{{- end -}}

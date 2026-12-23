@@ -8,6 +8,8 @@ toc: false
 
 聚焦 **CCF GESP 1~8级、CSP-J/S 与 NOIP** 的系统化 C++ 信奥备考知识库，配套 [OI-Game 在线闯关刷题 ↗](https://oi.coderli.com/)。
 
+{{< recent-updates mode="home" limit="8" >}}
+
 ## GESP
 
 {{< cards >}}
@@ -43,7 +45,7 @@ toc: false
 {{< cards >}}
 {{< card link="tools/" title="算法可视化工具箱" subtitle="进制补码拆解、位运算、排序二分动画与复杂度速查" icon="sparkles" >}}
 {{< card link="https://oi.coderli.com/" title="OI-Game 在线闯关" subtitle="GESP 1~8级 240关刷题、全真模考与六维雷达" icon="academic-cap" >}}
-{{< card link="https://www.coderli.com/" title="OneCoder 主站博客" subtitle="算法专题、AI 工程与 Java 架构深度文章" icon="globe-alt" >}}
-{{< card link="https://invest.coderli.com/" title="投资思考实验室" subtitle="A股龙虎榜、公募基金与量化观察复盘" icon="chart-bar" >}}
+{{< card link="https://www.coderli.com/" title="OneCoder 主站博客" subtitle="AI 工程、Java、Spring 与达梦 SQL 深度技术文章" icon="globe-alt" >}}
+{{< card link="https://invest.coderli.com/" title="投资数据实验室" subtitle="A股龙虎榜、公募重仓、期货与宏观公开数据复盘" icon="chart-bar" >}}
 {{< card link="about" title="About" subtitle="关于 OneCoder 与知识库维护说明" icon="user" >}}
 {{< /cards >}}

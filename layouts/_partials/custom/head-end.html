@@ -55,25 +55,20 @@ crossorigin="anonymous"></script>
     display: none !important;
   }
   /* Keep desktop sticky right-rail ad above the fold even on long multi-heading docs */
-  nav.hextra-toc > div > ul {
-    max-height: 38vh;
+  nav.hextra-toc > div > ul.wk-toc-list {
+    max-height: 44vh;
     overflow-y: auto;
     padding-right: 4px;
-  }
-  /* Fix Hextra TOC "标签" label wrapping vertically when tags wrap */
-  nav.hextra-toc .hx\:items-start > div:first-child {
-    white-space: nowrap;
-    flex-shrink: 0;
   }
   /* Subtle 2px reading progress bar below navbar */
   #wiki-read-progress {
     position: fixed;
-    top: var(--navbar-height, 64px);
+    top: 58px;
     left: 0;
     width: 0%;
     height: 2px;
     background: linear-gradient(90deg, #2563eb, #0ea5e9);
-    z-index: 30;
+    z-index: 40;
     pointer-events: none;
     transition: width 80ms linear;
   }
@@ -300,6 +295,36 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     }, { passive: true });
     updateBar();
+  }
+
+  // 5. Modern right-rail TOC active scrollspy highlight
+  var tocLinks = Array.from(document.querySelectorAll("nav.wk-toc a.wk-toc-a[href^='#']"));
+  if (tocLinks.length) {
+    var pairs = tocLinks.map(function (a) {
+      var id = a.getAttribute("href").slice(1);
+      var el = null;
+      try { el = document.getElementById(decodeURIComponent(id)); } catch (e) { el = document.getElementById(id); }
+      return { a: a, el: el };
+    }).filter(function (p) { return p.el; });
+
+    function updateTocActive() {
+      var activeIdx = 0;
+      var y = window.scrollY + 110;
+      for (var i = 0; i < pairs.length; i++) {
+        if (pairs[i].el.getBoundingClientRect().top + window.scrollY <= y) activeIdx = i;
+      }
+      pairs.forEach(function (p, idx) {
+        p.a.classList.toggle("is-active", idx === activeIdx);
+      });
+    }
+    var tocTick = false;
+    window.addEventListener("scroll", function () {
+      if (!tocTick) {
+        tocTick = true;
+        window.requestAnimationFrame(function () { updateTocActive(); tocTick = false; });
+      }
+    }, { passive: true });
+    updateTocActive();
   }
 });
 </script>

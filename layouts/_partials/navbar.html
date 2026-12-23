@@ -1,0 +1,273 @@
+{{- $rel := .RelPermalink -}}
+{{- $isGesp := hasPrefix $rel "/gesp/" -}}
+{{- $isContest := or (hasPrefix $rel "/csp/") (hasPrefix $rel "/noirelated/") -}}
+{{- $isCs := hasPrefix $rel "/cs/" -}}
+{{- $isUpdates := hasPrefix $rel "/updates/" -}}
+{{- $isTools := hasPrefix $rel "/tools/" -}}
+
+{{- $gespLevels := slice
+  (dict "lv" "L1" "num" "1" "title" "GESP 一级" "desc" "顺序、分支与单层循环" "url" "/gesp/1/")
+  (dict "lv" "L2" "num" "2" "title" "GESP 二级" "desc" "多层循环与数学函数" "url" "/gesp/2/")
+  (dict "lv" "L3" "num" "3" "title" "GESP 三级" "desc" "进制、位运算与一维数组" "url" "/gesp/3/")
+  (dict "lv" "L4" "num" "4" "title" "GESP 四级" "desc" "指针、结构体与二维网格" "url" "/gesp/4/")
+  (dict "lv" "L5" "num" "5" "title" "GESP 五级" "desc" "数论、高精度、二分贪心" "url" "/gesp/5/")
+  (dict "lv" "L6" "num" "6" "title" "GESP 六级" "desc" "树图基础、搜索与线性 DP" "url" "/gesp/6/")
+  (dict "lv" "L7" "num" "7" "title" "GESP 七级" "desc" "最短路、哈希与区间 DP" "url" "/gesp/7/")
+  (dict "lv" "L8" "num" "8" "title" "GESP 八级" "desc" "组合计数、倍增与树算法" "url" "/gesp/8/")
+-}}
+
+<div class="hextra-nav-container wk-navbar google-anno-skip hx:sticky hx:top-0 hx:z-30 hx:w-full hx:print:hidden">
+  <nav class="hextra-max-navbar-width wk-nav-inner hx:mx-auto hx:flex hx:items-center hx:justify-between hx:px-6">
+    <div class="wk-nav-left">
+      <a class="wk-brand" href="{{ "/" | relURL }}" title="{{ .Site.Title }}">
+        <span class="wk-brand-mark" aria-hidden="true">OI</span>
+        <span class="wk-brand-text">{{ .Site.Title }}</span>
+      </a>
+
+      <div class="wk-nav-links" role="navigation" aria-label="主导航">
+        <!-- 1. GESP 考纲 2x4 Mega-Popover -->
+        <div class="wk-pop-wrap" data-wk-pop="gesp">
+          <button type="button" class="wk-nav-btn{{ if $isGesp }} is-active{{ end }}" aria-expanded="false" aria-haspopup="true">
+            <span>GESP 考纲</span>
+            <svg class="wk-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="wk-mega-pop" role="menu">
+            <div class="wk-mega-hd">
+              <span>CCF GESP C++ 1–8 级知识体系</span>
+              <a href="{{ "/gesp/guide/" | relURL }}">备考总指南 →</a>
+            </div>
+            <div class="wk-mega-grid">
+              {{- range $gespLevels -}}
+                {{- $cur := hasPrefix $rel (printf "/gesp/%s/" .num) -}}
+                <a class="wk-mega-cell{{ if $cur }} is-current{{ end }}" href="{{ .url | relURL }}" role="menuitem">
+                  <span class="wk-mega-lv">{{ .lv }}</span>
+                  <span class="wk-mega-txt">
+                    <strong>{{ .title }}</strong>
+                    <span>{{ .desc }}</span>
+                  </span>
+                </a>
+              {{- end -}}
+            </div>
+            <div class="wk-mega-foot">
+              <a class="wk-mega-foot-btn" href="{{ "/gesp/arsenal/" | relURL }}">编程武器库 (STL / 模板)</a>
+              <a class="wk-mega-foot-btn" href="{{ "/gesp/guide/" | relURL }}">1–8 级学习资源汇总</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. 竞赛真题 Popover -->
+        <div class="wk-pop-wrap" data-wk-pop="contest">
+          <button type="button" class="wk-nav-btn{{ if $isContest }} is-active{{ end }}" aria-expanded="false" aria-haspopup="true">
+            <span>竞赛真题</span>
+            <svg class="wk-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="wk-mini-pop" role="menu">
+            <a class="wk-mini-item{{ if hasPrefix $rel "/csp/xl/" }} is-current{{ end }}" href="{{ "/csp/xl/" | relURL }}" role="menuitem">
+              <strong>CSP-X（小学组）</strong>
+              <span>小学组入门衔接与历年真题训练</span>
+            </a>
+            <a class="wk-mini-item{{ if hasPrefix $rel "/csp/j/" }} is-current{{ end }}" href="{{ "/csp/j/" | relURL }}" role="menuitem">
+              <strong>CSP-J（普及组）</strong>
+              <span>初赛与复赛历年真题深度剖析</span>
+            </a>
+            <a class="wk-mini-item{{ if hasPrefix $rel "/noirelated/noip/" }} is-current{{ end }}" href="{{ "/noirelated/noip/" | relURL }}" role="menuitem">
+              <strong>NOIP 历年真题</strong>
+              <span>经典复赛真题复盘与 C++11 详解</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. 信奥科普 Popover -->
+        <div class="wk-pop-wrap" data-wk-pop="cs">
+          <button type="button" class="wk-nav-btn{{ if $isCs }} is-active{{ end }}" aria-expanded="false" aria-haspopup="true">
+            <span>信奥科普</span>
+            <svg class="wk-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="wk-mini-pop" role="menu">
+            <a class="wk-mini-item{{ if hasPrefix $rel "/cs/history/" }} is-current{{ end }}" href="{{ "/cs/history/" | relURL }}" role="menuitem">
+              <strong>01. 计算机历史</strong>
+              <span>计算机发展史与硬件底层原理启蒙</span>
+            </a>
+            <a class="wk-mini-item{{ if hasPrefix $rel "/cs/cpp/" }} is-current{{ end }}" href="{{ "/cs/cpp/" | relURL }}" role="menuitem">
+              <strong>02. C++ 的奇妙之旅</strong>
+              <span>C++ 语言演进脉络与编程思维科普</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4. 最近更新 -->
+        <a class="wk-nav-btn{{ if $isUpdates }} is-active{{ end }}" href="{{ "/updates/" | relURL }}">
+          <span class="wk-live-dot" aria-hidden="true"></span>
+          <span>最近更新</span>
+        </a>
+
+        <!-- 5. 算法工具 -->
+        <a class="wk-nav-btn{{ if $isTools }} is-active{{ end }}" href="{{ "/tools/" | relURL }}">
+          <span>算法工具</span>
+        </a>
+
+        <!-- 6. OI 闯关 -->
+        <a class="wk-nav-btn" href="https://oi.coderli.com/" target="_blank" rel="noreferrer">
+          <span>OI 闯关 ↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="wk-nav-right">
+      <!-- Native Hextra FlexSearch (keeps full-site Ctrl+K / ⌘K search 100% intact) -->
+      <div class="wk-search-box">
+        {{- partial "search.html" (dict "params" (dict)) -}}
+      </div>
+
+      <!-- Client-side Font Size Adjuster (localStorage only, zero CDN side-effect) -->
+      <div class="wk-font-wrap" id="wk-font-wrap">
+        <button type="button" class="wk-util-btn" id="wk-font-btn" title="调节阅读字号" aria-label="调节阅读字号" aria-expanded="false">Aa</button>
+        <div class="wk-font-pop" id="wk-font-pop" role="menu" aria-label="阅读字号设置">
+          <div class="wk-font-hd">
+            <span>阅读字号</span>
+            <button type="button" class="wk-font-reset" id="wk-font-reset">恢复默认</button>
+          </div>
+          <div class="wk-font-steps">
+            <button type="button" class="wk-fstep" data-scale="0.90">小</button>
+            <button type="button" class="wk-fstep" data-scale="1.00">标准</button>
+            <button type="button" class="wk-fstep" data-scale="1.08">大</button>
+            <button type="button" class="wk-fstep" data-scale="1.16">特大</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Native Hextra Theme Toggle directly in Navbar -->
+      <button
+        type="button"
+        title="切换浅色 / 深色模式"
+        aria-label="切换浅色 / 深色模式"
+        data-theme="light"
+        class="hextra-theme-toggle wk-util-btn hx:group"
+      >
+        <svg class="wk-icon hx:group-data-[theme=light]:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        <span class="hx:group-data-[theme=light]:hidden">浅色</span>
+        <svg class="wk-icon hx:group-data-[theme=dark]:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="hx:group-data-[theme=dark]:hidden">深色</span>
+      </button>
+
+      <!-- Native Hextra Mobile Hamburger -->
+      <button type="button" aria-label="打开导航菜单" class="hextra-hamburger-menu wk-util-btn hx:md:hidden">
+        {{- partial "utils/icon.html" (dict "name" "hamburger-menu" "attributes" "height=20") -}}
+      </button>
+    </div>
+  </nav>
+</div>
+
+<script>
+(function () {
+  // 1. Desktop hover + click Mega-Popover / Mini-Popover controller
+  var wraps = document.querySelectorAll('.wk-pop-wrap');
+  var closeTimers = new WeakMap();
+
+  function closeAll(except) {
+    wraps.forEach(function (w) {
+      if (w !== except) {
+        w.classList.remove('is-open');
+        var btn = w.querySelector('.wk-nav-btn');
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  wraps.forEach(function (w) {
+    var btn = w.querySelector('.wk-nav-btn');
+    if (!btn) return;
+    var openedByHoverAt = 0;
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (w.classList.contains('is-open') && (Date.now() - openedByHoverAt) < 400) {
+        return;
+      }
+      var open = !w.classList.contains('is-open');
+      closeAll(open ? w : null);
+      w.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    w.addEventListener('mouseenter', function () {
+      if (window.innerWidth < 1024) return;
+      var t = closeTimers.get(w);
+      if (t) clearTimeout(t);
+      closeAll(w);
+      if (!w.classList.contains('is-open')) {
+        openedByHoverAt = Date.now();
+      }
+      w.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+    });
+    w.addEventListener('mouseleave', function () {
+      if (window.innerWidth < 1024) return;
+      var t = setTimeout(function () {
+        w.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+      }, 150);
+      closeTimers.set(w, t);
+    });
+  });
+
+  // 2. Client-side Font Size Popover (localStorage key: wiki-font-scale)
+  var fWrap = document.getElementById('wk-font-wrap');
+  var fBtn = document.getElementById('wk-font-btn');
+  var fReset = document.getElementById('wk-font-reset');
+  var fSteps = document.querySelectorAll('.wk-fstep');
+
+  function applyScale(val) {
+    var s = parseFloat(val) || 1.0;
+    document.documentElement.style.setProperty('--wk-font-scale', String(s));
+    try { localStorage.setItem('wiki-font-scale', String(s)); } catch (e) {}
+    fSteps.forEach(function (b) {
+      b.classList.toggle('active', Math.abs(parseFloat(b.dataset.scale) - s) < 0.01);
+    });
+  }
+  try {
+    var saved = localStorage.getItem('wiki-font-scale');
+    applyScale(saved || '1.00');
+  } catch (e) { applyScale('1.00'); }
+
+  if (fBtn && fWrap) {
+    fBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      closeAll(null);
+      var open = !fWrap.classList.contains('is-open');
+      fWrap.classList.toggle('is-open', open);
+      fBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+  fSteps.forEach(function (b) {
+    b.addEventListener('click', function () { applyScale(b.dataset.scale); });
+  });
+  if (fReset) {
+    fReset.addEventListener('click', function () { applyScale('1.00'); });
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.wk-pop-wrap')) closeAll(null);
+    if (fWrap && !e.target.closest('#wk-font-wrap')) {
+      fWrap.classList.remove('is-open');
+      if (fBtn) fBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeAll(null);
+      if (fWrap) fWrap.classList.remove('is-open');
+    }
+  });
+
+  // 3. Keep ALL .hextra-theme-toggle buttons synchronized on theme change
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.hextra-theme-toggle')) return;
+    setTimeout(function () {
+      var mode = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+      document.querySelectorAll('.hextra-theme-toggle').forEach(function (btn) {
+        btn.dataset.theme = mode;
+      });
+    }, 0);
+  });
+})();
+</script>

@@ -1,0 +1,68 @@
+{{- $toc := .Params.toc | default true -}}
+{{- $editThisPage := (T "editThisPage") | default "在 GitHub 上编辑此页" -}}
+{{- $backToTop := (T "backToTop") | default "返回顶部" -}}
+
+{{- if and $toc (not .IsHome) -}}
+<nav class="hextra-toc wk-toc google-anno-skip hx:order-last hx:hidden hx:w-64 hx:shrink-0 hx:xl:block hx:print:hidden hx:px-4" aria-label="本页目录">
+    <div class="hextra-scrollbar wk-toc-scroll hx:sticky hx:top-16 hx:overflow-y-auto hx:pr-4 hx:pt-6 hx:text-sm hx:max-h-[calc(100vh-var(--navbar-height)-env(safe-area-inset-bottom))] hx:ltr:-mr-4">
+      {{- with .Fragments.Headings -}}
+        <p class="wk-toc-hd">本页目录</p>
+        {{- range . -}}
+          <ul class="wk-toc-list">
+            {{- with .Headings -}}{{ template "toc-subheading" (dict "headings" . "level" 0) }}{{- end -}}
+          </ul>
+        {{- end -}}
+      {{- end -}}
+
+      <div class="wk-toc-foot">
+        {{- if and site.Params.toc.displayTags .Params.tags -}}
+          <div class="wk-toc-tags">
+            {{- range .Params.tags -}}
+              <a class="wk-tag-pill" href="{{ printf "/tags/%s/" (urlize .) | relURL }}">{{ . }}</a>
+            {{- end -}}
+          </div>
+        {{- end -}}
+        <div class="wk-toc-actions">
+          {{- if site.Params.editURL.enable -}}
+            {{- $editURL := site.Params.editURL.base | default "" -}}
+            {{- with .Params.editURL -}}
+              {{- $editURL = . -}}
+            {{- else -}}
+              {{- with .File -}}
+                {{- $sourceDir := replace (strings.TrimPrefix .FileInfo.Meta.BaseDir .FileInfo.Meta.SourceRoot) "\\" "/" -}}
+                {{- $sourceDir = strings.TrimPrefix "/content" $sourceDir -}}
+                {{- $path := replace .Path "\\" "/" -}}
+                {{- $editURL = urls.JoinPath $editURL $sourceDir $path -}}
+              {{- end -}}
+            {{- end -}}
+            <a class="wk-toc-act" href="{{ $editURL }}" target="_blank" rel="noreferrer">{{ $editThisPage }}</a>
+          {{- end -}}
+          <button aria-hidden="true" id="backToTop" onClick="scrollUp();" class="wk-toc-act hx:cursor-pointer hx:transition-all hx:duration-75 hx:opacity-0">
+            <span>{{ $backToTop }} ↑</span>
+          </button>
+        </div>
+      </div>
+    </div>
+</nav>
+{{- end -}}
+
+{{- define "toc-subheading" -}}
+  {{- $headings := .headings -}}
+  {{- $level := .level -}}
+  {{- if ge $level 4 -}}
+    {{ return }}
+  {{- end -}}
+
+  {{- range $headings }}
+    {{- if .Title }}
+      <li class="wk-toc-li">
+        <a class="wk-toc-a{{ if gt $level 0 }} is-sub{{ end }}" href="#{{ anchorize .ID }}" title="{{ .Title | safeHTML | plainify | htmlUnescape }}">
+          {{- .Title | safeHTML | plainify | htmlUnescape -}}
+        </a>
+      </li>
+    {{- end -}}
+    {{- with .Headings -}}
+      {{ template "toc-subheading" (dict "headings" . "level" (add $level 1)) }}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

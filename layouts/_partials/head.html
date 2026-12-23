@@ -101,6 +101,10 @@
         window.matchMedia("(prefers-color-scheme: dark)").matches ? setDarkTheme() : setLightTheme();
       }
     }
+    try {
+      const savedScale = localStorage.getItem("wiki-font-scale");
+      if (savedScale) document.documentElement.style.setProperty("--wk-font-scale", savedScale);
+    } catch (e) {}
   </script>
 
   <!-- Math engine -->

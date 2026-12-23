@@ -8,21 +8,61 @@
 {{- $navRoot := cond (eq site.Home.Type "docs") site.Home $context.FirstSection -}}
 {{- $pageURL := $context.RelPermalink -}}
 
-{{/* EXPERIMENTAL */}}
 {{- if .context.Params.sidebar.hide -}}
   {{- $disableSidebar = true -}}
   {{- $displayPlaceholder = true -}}
 {{- end -}}
 
+{{- /* Compute crisp Current Scope Anchor Card label so deep scrolling never loses grade/section context */ -}}
+{{- $scopeTitle := "" -}}
+{{- $scopeBadge := "" -}}
+{{- $scopeLink := "" -}}
+{{- $lvCN := dict "1" "一级" "2" "二级" "3" "三级" "4" "四级" "5" "五级" "6" "六级" "7" "七级" "8" "八级" -}}
+{{- with findRE `^/gesp/([1-8])/` $pageURL 1 -}}
+  {{- $num := index (split (index . 0) "/") 2 -}}
+  {{- $scopeTitle = printf "GESP %s C++" (index $lvCN $num) -}}
+  {{- $scopeBadge = printf "L%s" $num -}}
+  {{- $scopeLink = printf "/gesp/%s/" $num -}}
+{{- else -}}
+  {{- if hasPrefix $pageURL "/gesp/guide/" -}}
+    {{- $scopeTitle = "GESP 备考指南" -}}{{- $scopeBadge = "指南" -}}{{- $scopeLink = "/gesp/guide/" -}}
+  {{- else if hasPrefix $pageURL "/gesp/arsenal/" -}}
+    {{- $scopeTitle = "编程必备武器库" -}}{{- $scopeBadge = "STL" -}}{{- $scopeLink = "/gesp/arsenal/" -}}
+  {{- else if hasPrefix $pageURL "/csp/j/" -}}
+    {{- $scopeTitle = "CSP-J 普及组" -}}{{- $scopeBadge = "真题" -}}{{- $scopeLink = "/csp/j/" -}}
+  {{- else if hasPrefix $pageURL "/csp/xl/" -}}
+    {{- $scopeTitle = "CSP-X 小学组" -}}{{- $scopeBadge = "真题" -}}{{- $scopeLink = "/csp/xl/" -}}
+  {{- else if hasPrefix $pageURL "/noirelated/noip/" -}}
+    {{- $scopeTitle = "NOIP 历年真题" -}}{{- $scopeBadge = "NOIP" -}}{{- $scopeLink = "/noirelated/noip/" -}}
+  {{- else if hasPrefix $pageURL "/cs/" -}}
+    {{- $scopeTitle = "信奥通识科普" -}}{{- $scopeBadge = "科普" -}}{{- $scopeLink = "/cs/" -}}
+  {{- end -}}
+{{- end -}}
 
-<aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:top-16 hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] {{ $sidebarClass }}">
+<aside class="hextra-sidebar-container wk-sidebar{{ if $disableSidebar }} wk-sidebar-disabled{{ end }} google-anno-skip hx:flex hx:flex-col hx:print:hidden hx:md:top-16 hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] {{ $sidebarClass }}">
   <!-- Search bar on small screen -->
   <div class="hx:px-4 hx:pt-4 hx:md:hidden">
     {{ partial "search.html" }}
   </div>
-  <div class="hextra-scrollbar hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--navbar-height)-var(--menu-height))]">
+
+  {{- if and (not $disableSidebar) $scopeTitle -}}
+    <div class="wk-sb-scope-wrap">
+      <a class="wk-sb-scope" href="{{ $scopeLink | relURL }}">
+        <span>{{ $scopeTitle }}</span>
+        <span class="wk-sb-scope-badge">{{ $scopeBadge }}</span>
+      </a>
+    </div>
+  {{- end -}}
+
+  <div class="hextra-scrollbar wk-sidebar-scroll hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--navbar-height)-var(--menu-height))]">
+    <!-- Mobile quick links -->
+    <div class="wk-m-quick hx:md:hidden">
+      <a href="{{ "/updates/" | relURL }}">最近更新</a>
+      <a href="{{ "/tools/" | relURL }}">算法工具</a>
+      <a href="https://oi.coderli.com/" target="_blank" rel="noreferrer">OI 闯关 ↗</a>
+    </div>
+
     <ul class="hx:flex hx:flex-col hx:gap-1 hx:md:hidden">
-      <!-- Nav -->
       {{ template "sidebar-main" (dict "context" site.Home "pageURL" $pageURL "page" $context "toc" true) -}}
       {{ template "sidebar-footer" }}
     </ul>
@@ -32,26 +72,18 @@
       {{- if $displayPlaceholder }}<div class="hx:max-xl:hidden hx:h-0 hx:w-64 hx:shrink-0"></div>{{ end -}}
       {{ .context.Scratch.Set "enableFooterSwitches" true }}
     {{- else -}}
-      <ul class="hx:flex hx:flex-col hx:gap-1 hx:max-md:hidden">
-        {{ template "sidebar-main" (dict "context" $navRoot "page" $context  "pageURL" $pageURL) }}
+      <ul class="wk-sb-root hx:flex hx:flex-col hx:gap-0.5 hx:max-md:hidden">
+        {{ template "sidebar-main" (dict "context" $navRoot "page" $context "pageURL" $pageURL) }}
         {{ template "sidebar-footer" }}
       </ul>
     {{ end -}}
   </div>
-  {{/* Hide theme switch when sidebar is disabled */}}
-  {{ $switchesClass := cond $disableSidebar "hx:md:hidden" "" -}}
-  {{ $displayThemeToggle := (site.Params.theme.displayToggle | default true) -}}
 
-  {{ if or hugo.IsMultilingual $displayThemeToggle }}
-    <div class="{{ $switchesClass }} {{ with hugo.IsMultilingual }}hx:justify-end{{ end }} hx:sticky hx:bottom-0 hx:max-h-(--menu-height) hx:bg-white hx:dark:bg-dark hx:mx-4 hx:py-4 hx:shadow-[0_-12px_16px_#fff] hx:flex hx:items-center hx:gap-2 hx:border-gray-200 hx:dark:border-neutral-800 hx:dark:shadow-[0_-12px_16px_#111] hx:contrast-more:border-neutral-400 hx:contrast-more:shadow-none hx:contrast-more:dark:shadow-none hx:border-t" data-toggle-animation="show">
-      {{- with hugo.IsMultilingual -}}
-        {{- partial "language-switch" (dict "context" $context "grow" true) -}}
-        {{- with $displayThemeToggle }}{{ partial "theme-toggle" (dict "hideLabel" true) }}{{ end -}}
-      {{- else -}}
-        {{- with $displayThemeToggle -}}
-          <div class="hx:flex hx:grow hx:flex-col">{{ partial "theme-toggle" }}</div>
-        {{- end -}}
-      {{- end -}}
+  <!-- Theme switch kept ONLY in mobile drawer (desktop has it directly in top navbar!) -->
+  {{ $displayThemeToggle := (site.Params.theme.displayToggle | default true) -}}
+  {{ if $displayThemeToggle }}
+    <div class="hx:md:hidden hx:sticky hx:bottom-0 hx:bg-white hx:dark:bg-dark hx:mx-4 hx:py-3 hx:flex hx:items-center hx:gap-2 hx:border-gray-200 hx:dark:border-neutral-800 hx:border-t" data-toggle-animation="show">
+      <div class="hx:flex hx:grow hx:flex-col">{{ partial "theme-toggle" }}</div>
     </div>
   {{- end -}}
 </aside>
@@ -66,7 +98,7 @@
   {{- end -}}
 
   {{- $context := .context -}}
-  {{- $page := .page }}
+  {{- $page := .page -}}
   {{- $pageURL := .page.RelPermalink -}}
   {{- $level := .level -}}
   {{- $toc := .toc | default false -}}
@@ -76,8 +108,8 @@
     {{- if eq $level 0 -}}
       {{- range $items.ByWeight }}
         {{- if .Params.sidebar.separator -}}
-          <li class="[word-break:break-word] hx:mt-5 hx:mb-2 hx:px-2 hx:py-1.5 hx:text-sm hx:font-semibold hx:text-gray-900 hx:first:mt-0 hx:dark:text-gray-100">
-            <span class="hx:cursor-default">{{ partial "utils/title" . }}</span>
+          <li class="wk-sb-sep">
+            <span>{{ partial "utils/title" . }}</span>
           </li>
         {{- else -}}
           {{- $active := eq $pageURL .RelPermalink -}}
@@ -87,7 +119,7 @@
           {{- $shouldOpen := $isBranch -}}
           <li class="{{ if $shouldOpen }}open{{ end }}">
             {{- $linkTitle := partial "utils/title" . -}}
-            {{- template "sidebar-item-link" dict "context" . "active" $active "title" $linkTitle "link" .RelPermalink "showToggle" $renderChildren -}}
+            {{- template "sidebar-item-link" dict "context" . "active" $active "title" $linkTitle "link" .RelPermalink "showToggle" $renderChildren "hasFold" (and $hasSubItems (not $renderChildren)) -}}
             {{- if and $toc $active -}}
               {{- template "sidebar-toc" dict "page" . -}}
             {{- end -}}
@@ -99,7 +131,7 @@
       {{- end -}}
     {{- else -}}
       <div class="hx:ltr:pr-0 hx:overflow-hidden">
-        <ul class='hx:relative hx:flex hx:flex-col hx:gap-1 hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:ltr:ml-3 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:mr-3 hx:rtl:pr-3 hx:rtl:before:right-0 hx:dark:before:bg-neutral-800'>
+        <ul class="wk-sb-sub">
           {{- range $items.ByWeight }}
             {{- $active := eq $pageURL .RelPermalink -}}
             {{- $isBranch := or (.IsAncestor $page) $active -}}
@@ -108,7 +140,7 @@
             {{- $shouldOpen := $isBranch -}}
             {{- $linkTitle := partial "utils/title" . -}}
             <li class="hx:flex hx:flex-col {{ if $shouldOpen }}open{{ end }}">
-              {{- template "sidebar-item-link" dict "context" . "active" $active "title" $linkTitle "link" .RelPermalink "showToggle" $renderChildren -}}
+              {{- template "sidebar-item-link" dict "context" . "active" $active "title" $linkTitle "link" .RelPermalink "showToggle" $renderChildren "hasFold" (and $hasSubItems (not $renderChildren)) -}}
               {{- if and $toc $active -}}
                 {{ template "sidebar-toc" dict "page" . }}
               {{- end }}
@@ -126,21 +158,18 @@
 {{- define "sidebar-toc" -}}
   {{ $page := .page }}
   {{ with $page.Fragments.Headings }}
-    <ul class='hx:flex hx:flex-col hx:gap-1 hx:relative hx:before:absolute hx:before:inset-y-1 hx:before:w-px hx:before:bg-gray-200 hx:before:content-[""] hx:dark:before:bg-neutral-800 hx:ltr:pl-3 hx:ltr:before:left-0 hx:rtl:pr-3 hx:rtl:before:right-0 hx:ltr:ml-3 hx:rtl:mr-3'>
+    <ul class="wk-sb-sub">
       {{- range . }}
         {{- with .Headings }}
           {{- range . -}}
             <li>
-              <a
-                href="#{{ anchorize .ID }}"
-                class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [word-break:break-word] hx:cursor-pointer [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] hx:contrast-more:border hx:gap-2 hx:before:opacity-25 hx:before:content-['#'] hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:text-gray-900 hx:contrast-more:dark:text-gray-50 hx:contrast-more:border-transparent hx:contrast-more:hover:border-gray-900 hx:contrast-more:dark:hover:border-gray-50"
-              >
+              <a href="#{{ anchorize .ID }}" class="wk-sb-link wk-sb-toc-link">
                 {{- .Title | safeHTML | plainify | htmlUnescape -}}
               </a>
             </li>
           {{ end -}}
-        {{ end -}}
-      {{ end -}}
+        {{ end }}
+      {{ end }}
     </ul>
   {{ end }}
 {{- end -}}
@@ -149,9 +178,7 @@
   {{- range site.Menus.sidebar -}}
     {{- $name := or (T .Identifier) .Name -}}
     {{ if eq .Params.type "separator" }}
-      <li class="[word-break:break-word] hx:mt-5 hx:mb-2 hx:px-2 hx:py-1.5 hx:text-sm hx:font-semibold hx:text-gray-900 hx:first:mt-0 hx:dark:text-gray-100">
-        <span class="hx:cursor-default">{{ $name }}</span>
-      </li>
+      <li class="wk-sb-sep"><span>{{ $name }}</span></li>
     {{ else }}
       {{- $link := .URL -}}
       {{- with .PageRef -}}
@@ -159,7 +186,7 @@
           {{- $link = relLangURL (strings.TrimPrefix "/" .) -}}
         {{- end -}}
       {{- end -}}
-      <li>{{ template "sidebar-item-link" dict "active" false "title" $name "link" $link "showToggle" false }}</li>
+      <li>{{ template "sidebar-item-link" dict "active" false "title" $name "link" $link "showToggle" false "hasFold" false }}</li>
     {{ end }}
   {{- end -}}
 {{- end -}}
@@ -167,25 +194,24 @@
 {{- define "sidebar-item-link" -}}
   {{- $external := strings.HasPrefix .link "http" -}}
   {{- $showToggle := .showToggle | default false -}}
+  {{- $hasFold := .hasFold | default false -}}
   <a
-    class="hx:flex hx:items-center hx:justify-between hx:gap-2 hx:cursor-pointer hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:transition-colors [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] [word-break:break-word]
-    {{- if .active }}
-      hextra-sidebar-active-item hx:bg-primary-100 hx:font-semibold hx:text-primary-800 hx:contrast-more:border hx:contrast-more:border-primary-500 hx:dark:bg-primary-400/10 hx:dark:text-primary-600 hx:contrast-more:dark:border-primary-500
-    {{- else }}
-      hx:text-gray-500 hx:hover:bg-gray-100 hx:hover:text-gray-900 hx:contrast-more:border hx:contrast-more:border-transparent hx:contrast-more:text-gray-900 hx:contrast-more:hover:border-gray-900 hx:dark:text-neutral-400 hx:dark:hover:bg-primary-100/5 hx:dark:hover:text-gray-50 hx:contrast-more:dark:text-gray-50 hx:contrast-more:dark:hover:border-gray-50
-    {{- end }}"
+    class="wk-sb-link{{ if .active }} hextra-sidebar-active-item is-active{{ end }}"
     href="{{ .link }}"
+    title="{{ .title }}"
     {{ if $external }}target="_blank" rel="noreferrer"{{ end }}
   >
-    {{- .title -}}
+    <span class="wk-sb-label">{{- .title -}}</span>
     {{- if $showToggle }}
-      <span class="hextra-sidebar-collapsible-button">
+      <span class="hextra-sidebar-collapsible-button wk-sb-chev">
         {{- template "sidebar-collapsible-button" -}}
       </span>
+    {{- else if $hasFold }}
+      <span class="wk-sb-chev wk-sb-chev-static" aria-hidden="true">›</span>
     {{- end }}
   </a>
 {{- end -}}
 
 {{- define "sidebar-collapsible-button" -}}
-  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="hx:h-[18px] hx:min-w-[18px] hx:rounded-xs hx:p-0.5 hx:hover:bg-gray-800/5 hx:dark:hover:bg-gray-100/5"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg>
+  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" class="hx:h-[16px] hx:min-w-[16px]"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" class="hx:origin-center hx:transition-transform hx:rtl:-rotate-180"></path></svg>
 {{- end -}}

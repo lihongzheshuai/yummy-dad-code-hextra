@@ -1,51 +1,58 @@
 ---
-title: 日积月累
+title: ""
 description: "OneCoder 信奥与 CCF GESP C++ 1~8级、CSP-J/S、NOIP 系统备考知识库，覆盖考纲精讲、历年真题与经典题单。"
 toc: false
 ---
 
-喜欢日积月累，热爱积少成多，期待破茧成蝶。
-
-聚焦 **CCF GESP 1~8级、CSP-J/S 与 NOIP** 的系统化 C++ 信奥备考知识库，配套 [OI-Game 在线闯关刷题 ↗](https://oi.coderli.com/)。
+<section class="wk-home-hero google-anno-skip">
+  <div class="wk-home-hero-copy">
+    <h1>OneCoder 信奥备考知识库</h1>
+    <p>喜欢日积月累，热爱积少成多。聚焦 <strong>CCF GESP 1–8 级、CSP-J/S 与 NOIP</strong> 的结构化 C++ 考纲精讲、历年真题与经典题单。</p>
+  </div>
+  <div class="wk-home-hero-cta">
+    <a class="wk-btn-primary" href="/gesp/guide/">备考指南入门 →</a>
+    <a class="wk-btn-ghost" href="/tools/">6 大算法可视化工具</a>
+  </div>
+</section>
 
 {{< recent-updates mode="home" limit="6" >}}
 
-## GESP
+<div class="wk-sec-hd google-anno-skip">
+  <h2>CCF GESP C++ 1–8 级体系</h2>
+  <span>点击进入对应等级的考纲精讲、历年真题与配套练习</span>
+</div>
+<div class="wk-grade-grid google-anno-skip">
+  <a class="wk-gcard" href="/gesp/1/"><div class="wk-gcard-top"><span class="wk-gnum">LEVEL 1</span><span class="wk-grole">入门</span></div><h3>GESP 一级</h3><p>变量、多分支与单层循环基础语法</p></a>
+  <a class="wk-gcard" href="/gesp/2/"><div class="wk-gcard-top"><span class="wk-gnum">LEVEL 2</span><span class="wk-grole">进阶</span></div><h3>GESP 二级</h3><p>多层循环图形、ASCII 与数学函数</p></a>
+  <a class="wk-gcard" href="/gesp/3/"><div class="wk-gcard-top"><span class="wk-gnum">LEVEL 3</span><span class="wk-grole">基础</span></div><h3>GESP 三级</h3><p>进制补码、一维数组与位运算基础</p></a>
+  <a class="wk-gcard" href="/gesp/4/"><div class="wk-gcard-top"><span class="wk-gnum is-hi">LEVEL 4</span><span class="wk-grole">高频</span></div><h3>GESP 四级</h3><p>指针引用、结构体排序与二维网格</p></a>
+  <a class="wk-gcard" href="/gesp/5/"><div class="wk-gcard-top"><span class="wk-gnum is-hi">LEVEL 5</span><span class="wk-grole">核心</span></div><h3>GESP 五级</h3><p>初等数论、高精度、二分与贪心</p></a>
+  <a class="wk-gcard" href="/gesp/6/"><div class="wk-gcard-top"><span class="wk-gnum">LEVEL 6</span><span class="wk-grole">算法</span></div><h3>GESP 六级</h3><p>树图基础、DFS/BFS 搜索与线性 DP</p></a>
+  <a class="wk-gcard" href="/gesp/7/"><div class="wk-gcard-top"><span class="wk-gnum">LEVEL 7</span><span class="wk-grole">提高</span></div><h3>GESP 七级</h3><p>最短路、哈希表、区间 DP 与建模</p></a>
+  <a class="wk-gcard" href="/gesp/8/"><div class="wk-gcard-top"><span class="wk-gnum">LEVEL 8</span><span class="wk-grole">冲刺</span></div><h3>GESP 八级</h3><p>排列组合、倍增 LCA 与树上算法</p></a>
+</div>
 
-{{< cards >}}
-{{< card link="gesp/guide/" title="备考指南与入门" subtitle="环境搭建、最新考纲解读与 1~8 级学习资源汇总" icon="bookmark" >}}
-{{< card link="gesp/1" title="一级" subtitle="变量、分支与循环基础语法" icon="book-open" >}}
-{{< card link="gesp/2" title="二级" subtitle="多层循环、ASCII 与数学函数" icon="book-open" >}}
-{{< card link="gesp/3" title="三级" subtitle="进制转换、一维数组与位运算" icon="book-open" >}}
-{{< card link="gesp/4" title="四级" subtitle="函数指针、二维数组与结构体" icon="book-open" >}}
-{{< card link="gesp/5" title="五级" subtitle="初等数论、高精度、链表与二分" icon="book-open" >}}
-{{< card link="gesp/6" title="六级" subtitle="树与图基础、搜索与基础 DP" icon="book-open" >}}
-{{< card link="gesp/7" title="七级" subtitle="最短路、哈希表与进阶 DP" icon="book-open" >}}
-{{< card link="gesp/8" title="八级" subtitle="排列组合、倍增与树上算法" icon="book-open" >}}
-{{< card link="gesp/arsenal" title="编程必备武器库" subtitle="STL 容器、常用模板与标准库工具" icon="code" >}}
-{{< /cards >}}
+<div class="wk-sub-links google-anno-skip">
+  <a class="wk-sub-card" href="/gesp/guide/"><strong>备考指南与入门</strong><span>环境搭建、最新考纲解读与 1–8 级学习资源汇总 →</span></a>
+  <a class="wk-sub-card" href="/gesp/arsenal/"><strong>编程必备武器库</strong><span>C++11 STL 容器、常用模板与标准库速查 →</span></a>
+</div>
 
-## 竞赛真题（CSP / NOIP）
+<div class="wk-sec-hd google-anno-skip">
+  <h2>竞赛真题（CSP / NOIP）</h2>
+  <span>普及组与提高组历年复赛经典真题详解</span>
+</div>
+<div class="wk-tri-grid google-anno-skip">
+  <a class="wk-gcard" href="/csp/xl/"><div class="wk-gcard-top"><span class="wk-gnum">CSP-X</span><span class="wk-grole">小学组</span></div><h3>CSP-X 真题训练</h3><p>小学组入门衔接与历年真题梳理</p></a>
+  <a class="wk-gcard" href="/csp/j/"><div class="wk-gcard-top"><span class="wk-gnum">CSP-J</span><span class="wk-grole">普及组</span></div><h3>CSP-J 初赛与复赛</h3><p>普及组历年真题精讲与避坑总结</p></a>
+  <a class="wk-gcard" href="/noirelated/noip/"><div class="wk-gcard-top"><span class="wk-gnum">NOIP</span><span class="wk-grole">经典库</span></div><h3>NOIP 历年真题</h3><p>经典复赛题单复盘与 C++11 注释代码</p></a>
+</div>
 
-{{< cards >}}
-{{< card link="csp/xl" title="CSP-X（小学组）" subtitle="CSP 小学组入门衔接与历年真题训练" icon="book-open" >}}
-{{< card link="csp/j" title="CSP-J" subtitle="普及组初赛与复赛历年真题精讲" icon="book-open" >}}
-{{< card link="noirelated/noip/" title="NOIP" subtitle="NOIP 历年经典真题复盘与代码详解" icon="book-open" >}}
-{{< /cards >}}
-
-## 信奥科普
-
-{{< cards >}}
-{{< card link="cs/history/" title="01.计算机历史" subtitle="计算机发展史与硬件底层启蒙" icon="book-open" >}}
-{{< card link="cs/cpp/" title="02.C++的奇妙之旅" subtitle="C++ 语言设计演进与趣味科普" icon="book-open" >}}
-{{< /cards >}}
-
-## 刷题与站群
-
-{{< cards >}}
-{{< card link="tools/" title="算法可视化工具箱" subtitle="进制补码拆解、位运算、排序二分动画与复杂度速查" icon="sparkles" >}}
-{{< card link="https://oi.coderli.com/" title="OI-Game 在线闯关" subtitle="GESP 1~8级 240关刷题、全真模考与六维雷达" icon="academic-cap" >}}
-{{< card link="https://www.coderli.com/" title="OneCoder 主站博客" subtitle="AI 工程、Java、Spring 与达梦 SQL 深度技术文章" icon="globe-alt" >}}
-{{< card link="https://invest.coderli.com/" title="投资数据实验室" subtitle="A股龙虎榜、公募重仓、期货与宏观公开数据复盘" icon="chart-bar" >}}
-{{< card link="about" title="About" subtitle="关于 OneCoder 与知识库维护说明" icon="user" >}}
-{{< /cards >}}
+<div class="wk-sec-hd google-anno-skip">
+  <h2>信奥科普与实战配套</h2>
+  <span>原理启蒙、算法动画可视化与在线闯关刷题</span>
+</div>
+<div class="wk-tri-grid google-anno-skip">
+  <a class="wk-gcard" href="/cs/history/"><div class="wk-gcard-top"><span class="wk-gnum">CS 01</span><span class="wk-grole">通识</span></div><h3>计算机历史</h3><p>计算机发展脉络与硬件底层原理启蒙</p></a>
+  <a class="wk-gcard" href="/cs/cpp/"><div class="wk-gcard-top"><span class="wk-gnum">CS 02</span><span class="wk-grole">语言</span></div><h3>C++ 的奇妙之旅</h3><p>C++ 语言设计演进与核心思维科普</p></a>
+  <a class="wk-gcard" href="https://oi.coderli.com/" target="_blank" rel="noreferrer"><div class="wk-gcard-top"><span class="wk-gnum is-hi">OI-GAME</span><span class="wk-grole">免费刷题 ↗</span></div><h3>OI-Game 在线闯关</h3><p>GESP 1–8 级 240 关刷题、全真模考与六维雷达</p></a>
+</div>

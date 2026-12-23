@@ -56,3 +56,32 @@ toc: false
   <a class="wk-gcard" href="/cs/cpp/"><div class="wk-gcard-top"><span class="wk-gnum">CS 02</span><span class="wk-grole">语言</span></div><h3>C++ 的奇妙之旅</h3><p>C++ 语言设计演进与核心思维科普</p></a>
   <a class="wk-gcard" href="https://oi.coderli.com/" target="_blank" rel="noreferrer"><div class="wk-gcard-top"><span class="wk-gnum is-hi">OI-GAME</span><span class="wk-grole">免费刷题 ↗</span></div><h3>OI-Game 在线闯关</h3><p>GESP 1–8 级 240 关刷题、全真模考与六维雷达</p></a>
 </div>
+
+<div class="wk-sec-hd google-anno-skip">
+  <h2>GESP / CSP 备考交流社群</h2>
+  <span>免费答疑互助、考期提醒与每日更新同步推送</span>
+</div>
+<div class="wk-comm-grid google-anno-skip">
+  <div class="wk-comm-card">
+    <img class="wk-comm-qr" src="/images/gesp_qq_channel_qr.png" alt="C++GESP/CSP QQ频道二维码" width="76" height="76" loading="lazy" />
+    <div class="wk-comm-body">
+      <div class="wk-comm-top">
+        <strong>QQ 频道 · C++GESP/CSP</strong>
+        <span class="wk-comm-pill">频道号 pd71151776</span>
+      </div>
+      <p>按 GESP 1–8 级、CSP、NOI 分版块归档，每日同步更新考纲精讲与真题题解，500+ 同学在线交流。</p>
+      <a class="wk-comm-btn is-primary" href="https://pd.qq.com/s/b28udxoqs8" target="_blank" rel="noreferrer">加入 QQ 频道 ↗</a>
+    </div>
+  </div>
+  <div class="wk-comm-card">
+    <img class="wk-comm-qr" src="/images/gesp_qq_group_qr.png" alt="GESP/CSP认证交流QQ群 688906745 二维码" width="76" height="76" loading="lazy" />
+    <div class="wk-comm-body">
+      <div class="wk-comm-top">
+        <strong>GESP / CSP 交流 QQ 群</strong>
+        <span class="wk-comm-pill">群号 688906745</span>
+      </div>
+      <p>考前冲刺答疑、做题卡壳互助、报名与考期提醒，免费开放加入，欢迎学生与家长共同交流。</p>
+      <a class="wk-comm-btn" href="https://qm.qq.com/q/mWwXSETiVy" target="_blank" rel="noreferrer">一键加入 QQ 群 ↗</a>
+    </div>
+  </div>
+</div>

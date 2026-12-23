@@ -1,0 +1,10 @@
+{{- $ancestors := .Ancestors.Reverse -}}
+<nav class="wk-crumb" aria-label="面包屑导航">
+  {{- range $ancestors -}}
+    {{- if not .IsHome -}}
+      <a class="wk-crumb-a" href="{{ .RelPermalink }}">{{ partial "utils/title" . }}</a>
+      <span class="wk-crumb-sep" aria-hidden="true">/</span>
+    {{- end -}}
+  {{- end -}}
+  <span class="wk-crumb-cur">{{ partial "utils/title" . }}</span>
+</nav>

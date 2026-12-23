@@ -55,11 +55,35 @@
   {{- end -}}
 
   <div class="hextra-scrollbar wk-sidebar-scroll hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--navbar-height)-var(--menu-height))]">
-    <!-- Mobile quick links -->
-    <div class="wk-m-quick hx:md:hidden">
-      <a href="{{ "/updates/" | relURL }}">最近更新</a>
-      <a href="{{ "/tools/" | relURL }}">算法工具</a>
-      <a href="https://oi.coderli.com/" target="_blank" rel="noreferrer">OI 闯关 ↗</a>
+    <!-- Mobile touch-friendly navigation hub (hidden on desktop) -->
+    <div class="wk-m-panel hx:md:hidden">
+      <div class="wk-m-quick">
+        <a href="{{ "/" | relURL }}">首页</a>
+        <a href="{{ "/updates/" | relURL }}">最近更新</a>
+        <a href="{{ "/tools/" | relURL }}">算法工具</a>
+        <a href="https://oi.coderli.com/" target="_blank" rel="noreferrer">OI 闯关 ↗</a>
+      </div>
+      <div class="wk-m-sec-lbl">GESP 1–8 级快捷直达</div>
+      <div class="wk-m-lv-grid">
+        <a href="{{ "/gesp/1/" | relURL }}">1级</a>
+        <a href="{{ "/gesp/2/" | relURL }}">2级</a>
+        <a href="{{ "/gesp/3/" | relURL }}">3级</a>
+        <a href="{{ "/gesp/4/" | relURL }}">4级</a>
+        <a href="{{ "/gesp/5/" | relURL }}">5级</a>
+        <a href="{{ "/gesp/6/" | relURL }}">6级</a>
+        <a href="{{ "/gesp/7/" | relURL }}">7级</a>
+        <a href="{{ "/gesp/8/" | relURL }}">8级</a>
+      </div>
+      <div class="wk-m-quick" style="margin-top:8px;">
+        <a href="{{ "/gesp/guide/" | relURL }}">备考指南</a>
+        <a href="{{ "/gesp/arsenal/" | relURL }}">武器库</a>
+        <a href="{{ "/csp/j/" | relURL }}">CSP-J</a>
+        <a href="{{ "/noirelated/noip/" | relURL }}">NOIP</a>
+      </div>
+      <div class="wk-m-comm">
+        <a href="https://pd.qq.com/s/b28udxoqs8" target="_blank" rel="noreferrer">QQ 频道 · C++GESP/CSP ↗</a>
+        <a href="https://qm.qq.com/q/mWwXSETiVy" target="_blank" rel="noreferrer">QQ 群 688906745 ↗</a>
+      </div>
     </div>
 
     <ul class="hx:flex hx:flex-col hx:gap-1 hx:md:hidden">

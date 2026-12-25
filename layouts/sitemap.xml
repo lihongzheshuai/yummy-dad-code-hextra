@@ -1,13 +1,17 @@
 {{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  {{- range .Data.Pages }}
-    {{- if and .Permalink (not .Params.canonical) (not .Params.noindex) }}
+  {{- $pages := slice -}}
+  {{- range .Data.Pages -}}
+    {{- if and .Permalink (not .Params.canonical) (not .Params.noindex) (ne .Kind "taxonomy") (ne .Kind "term") -}}
+      {{- $pages = $pages | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range sort $pages "Lastmod" "desc" }}
   <url>
     <loc>{{ .Permalink }}</loc>
     {{- if not .Lastmod.IsZero }}
     <lastmod>{{ safeHTML (.Lastmod.Format "2006-01-02T15:04:05-07:00") }}</lastmod>
     {{- end }}
   </url>
-    {{- end }}
   {{- end }}
 </urlset>
